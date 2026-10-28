@@ -1,0 +1,991 @@
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+
+PART A – FRAMEWORK T&Cs (C2C Cloud Portfolio)
+  § 1  Scope and document structure
+  § 2  Contracting party
+  § 3  Definitions
+  § 4  C2C Cloud and complementary use
+  § 5  Acceptance of the T&Cs; service-specific annexes
+  § 6  User account, authentication, duties to cooperate
+  § 7  General prices, payments, SEPA
+  § 8  General term, termination, suspension
+  § 9  Rights of use, third-party content, prohibited use
+  § 10 Privacy
+  § 11 Availability, maintenance, force majeure
+  § 12 Liability (framework)
+  § 13 Changes to the T&Cs
+  § 14 Final provisions
+
+PART B – ANNEXES (service-specific)
+  Annex 1 – C2C Cloud
+  Annex 2 – Immoverwaltung (ProMan)
+  Annex 3 – Handwerker
+  Annex 4 – Account information service / BANKSapi (Immoverwaltung only)
+  Annex 5 – C2C Authenticator (2FA)
+
+
+================================================================================
+PART A – FRAMEWORK T&Cs (C2C CLOUD PORTFOLIO)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+§ 1  Scope and document structure
+--------------------------------------------------------------------------------
+
+(1) These General Terms and Conditions (hereinafter “T&Cs”) apply to the
+    use of the digital services provided by C2C within the
+    C2C Cloud Portfolio, in particular C2C Cloud as well as the
+    applications based on or connected with it (hereinafter jointly
+    “Services” or individually “Service” / “Application”).
+
+(2) This document consists of:
+    a) these Framework T&Cs (Part A), and
+    b) the service-specific annexes (Part B).
+
+(3) The Framework T&Cs apply to all users who use C2C Cloud and/or an
+    application from the portfolio. The annexes apply additionally and
+    exclusively to the respective service that the user actually
+    uses or has booked.
+
+(4) The user may view the complete T&Cs including all annexes.
+    Contractually bound, however, they are only to
+    a) the Framework T&Cs, and
+    b) the annex(es) of those services that they use or newly activate.
+
+    Example: If the user exclusively uses Immoverwaltung, the
+    Framework T&Cs + Annex 2 (+ where applicable Annex 4 when using the
+    account information service) as well as — where Cloud login is used —
+    Annex 1 apply. The Handwerker annex (Annex 3) is then viewable,
+    but does not create a contract as long as the Handwerker service is not
+    used or accepted.
+
+(5) In the event of conflicts between the Framework T&Cs and an annex, for the
+    respective service the annex prevails insofar as it expressly
+    or according to its meaning regulates the conflict. Otherwise the Framework T&Cs apply in addition.
+
+(6) A consumer within the meaning of these T&Cs is any natural person who concludes a
+    legal transaction for purposes that are predominantly neither attributable to their
+    commercial nor their independent professional activity.
+    A trader is any natural or legal person
+    or partnership with legal capacity that, when concluding the
+    legal transaction, acts in the exercise of its commercial or independent
+    professional activity.
+
+
+--------------------------------------------------------------------------------
+§ 2  Contracting party
+--------------------------------------------------------------------------------
+
+Contracting party and provider of the Services is:
+
+  C2C Softwareentwicklung Günaydin Einzelunternehmen - hereinafter also referred to as "C2C" or "C2C Tech" - 
+  Owner: Mehmet Günaydin
+  Nobelstr. 3–5
+  41189 Mönchengladbach
+  Germany
+
+Email:
+  serhanma.ozgul@c2c-tech.com
+
+
+--------------------------------------------------------------------------------
+§ 3  Definitions
+--------------------------------------------------------------------------------
+
+Unless the context indicates otherwise, the following mean:
+
+“C2C Cloud”           = central authentication, identity and
+                        portfolio layer of C2C through which users
+                        log in and can access applications in a complementary
+                        manner.
+
+“Portfolio”           = the entirety of applications and Cloud services
+                        offered by C2C that are governed by these T&Cs or their
+                        annexes.
+
+“Application / App”   = a concrete end-user application in the portfolio
+                        (e.g. Immoverwaltung / ProMan, Handwerker,
+                        C2C Authenticator).
+
+“C2C Authenticator”   = optional 2FA app of C2C for local storage
+                        of authenticator keys/secrets and generation of
+                        time-based one-time codes (typically 6 digits,
+                        changing approx. every 30 seconds / TOTP).
+
+“User”                = natural or legal person or freelancer
+                        who uses a service (B2C or B2B/B2X).
+
+“Service-specific
+ annex”               = the respective appendix in Part B for a service.
+
+“Add-on service”      = optionally bookable or activatable feature
+                        within an application (e.g. document dispatch,
+                        account information service, letter/writing service).
+
+“BANKSapi”            = BANKSapi Technology GmbH, Pettenkoferstr. 35,
+                        80336 Munich, as regulated provider of
+                        payment services (account information service and/or
+                        payment initiation service) under the REG/Protect model.
+
+
+--------------------------------------------------------------------------------
+§ 4  C2C Cloud and complementary use
+--------------------------------------------------------------------------------
+
+(1) C2C Cloud enables a central user identity and the
+    complementary use of multiple applications in the portfolio (single sign-on /
+    shared account, where technically activated).
+
+(2) Use of an individual application does not necessarily require use
+    of all other applications. Each application may — according to the
+    respective annex — be used independently or in addition to the Cloud.
+
+(3) Technical and organisational prerequisites (end device, Internet,
+    browser/OS compatibility) are provided by the user themselves, at their own cost
+    and at their own risk. Provision of the respective
+    application on the end device is the user’s responsibility; C2C owes the
+    contractual provision of the online services.
+
+
+--------------------------------------------------------------------------------
+§ 5  Acceptance of the T&Cs; service-specific annexes
+--------------------------------------------------------------------------------
+
+(1) By registration, login, confirmation in the App/Cloud or other
+    express consent, the user declares acceptance of the
+    Framework T&Cs as well as the annex(es) of the services they use.
+
+(2) If the user for the first time takes up a further service from the portfolio
+    (e.g. activation of the Handwerker app in addition to
+    Immoverwaltung), they must separately accept the annex applicable to that service
+    before use is activated.
+    Until acceptance, no user agreement comes into existence for that service.
+
+(3) C2C may require the user upon login, re-login, version change of the T&Cs or
+    before activation of new features again to take note of and
+    confirm the (amended) T&Cs or the affected annex.
+    Without the required confirmation, access to the
+    affected service may be restricted in whole or in part.
+
+(4) A contract for paid services comes into existence — unless otherwise
+    regulated in the respective annex — through the user’s active action
+    in the application (e.g. adding a
+    billable property, booking an add-on service,
+    binding order action). The service may be provided immediately.
+    An email confirmation may be sent but is not a
+    prerequisite for the effectiveness of the contract.
+
+
+--------------------------------------------------------------------------------
+§ 6  User account, authentication, duties to cooperate
+--------------------------------------------------------------------------------
+
+(1) The user is obliged, upon registration and use, to provide truthful,
+    complete and up-to-date information and to keep access credentials confidential.
+    Disclosure of access credentials to unauthorised third parties is prohibited.
+
+(2) Suspicion of abuse or knowledge of unauthorised access must be
+    reported by the user to C2C without delay. C2C may temporarily
+    suspend access in the event of security risks.
+
+(3) The user ensures that they are authorised to enter and process data
+    of third parties (e.g. tenants, clients, tradespeople) and that they comply with
+    data protection requirements.
+
+(4) Where two-factor authentication, passkeys or biometric
+    device unlock are offered, the user is responsible for their proper
+    setup and securing on the end device. For optional use of the
+    C2C Authenticator App, Annex 5 applies in addition.
+
+
+--------------------------------------------------------------------------------
+§ 7  General prices, payments, SEPA
+--------------------------------------------------------------------------------
+
+(1) Prices, billing models and any additional fees result from the
+    respective annex and/or the price list displayed in the application.
+    Unless otherwise stated, prices are plus the
+    applicable statutory value added tax.
+
+(2) The user may view the currently applicable prices as well as paid services
+    already used — where provided in the App —
+    at any time.
+
+(3) Unless otherwise agreed, payment is by SEPA direct debit.
+    The account is charged automatically. Payments from
+    accounts within the European Union (EU) are accepted, where technically and
+    legally supported. Payment service providers (e.g. Stripe) may
+    be integrated.
+
+(4) In the event of payment default, C2C is entitled, after prior warning, to temporarily
+    suspend access to paid functions and —
+    in the event of continued default — to terminate the affected contract extraordinarily.
+    Default interest and further claims remain reserved.
+
+
+--------------------------------------------------------------------------------
+§ 8  General term, termination, suspension
+--------------------------------------------------------------------------------
+
+(1) Term, renewal and termination are governed by the respective
+    annex or the tariff booked in each case.
+
+(2) The right to extraordinary termination for good cause remains
+    unaffected. Good cause exists in particular in the event of a material
+    breach of these T&Cs, abuse of the Services, security risk,
+    payment default under § 7(4) or serious data protection/criminal
+    violations.
+
+(3) C2C may temporarily suspend access in whole or in part in the event of suspected abuse or risk to
+    data security and will inform the
+    user thereof — where reasonable and legally permissible.
+
+
+--------------------------------------------------------------------------------
+§ 9  Rights of use, third-party content, prohibited use
+--------------------------------------------------------------------------------
+
+(1) C2C grants the user a simple, non-transferable, non-
+    sublicensable right to use the Services during the contract term
+    as intended. Source code, trademarks, designs and
+    documentation remain with C2C or the respective rights holders.
+
+(2) The user may not reverse engineer, decompile or
+    otherwise abusively use the Services, unless mandatory law
+    provides otherwise.
+
+(3) For content entered by the user (texts, images, documents, orders)
+    the user is responsible. C2C is not obliged to review content in advance,
+    but may remove unlawful content or restrict access.
+
+(4) In particular, use of the Services for unlawful
+    purposes, to circumvent technical protection measures or in industries/
+    use cases expressly excluded in an annex is prohibited.
+
+
+--------------------------------------------------------------------------------
+§ 10  Privacy
+--------------------------------------------------------------------------------
+
+(1) Information on the processing of personal data results from
+    the applicable privacy policy of the affected application or
+    C2C Cloud.
+
+(2) Where third parties are involved as independent controllers
+    (in particular BANKSapi for payment services), their
+    privacy notices and terms of use apply in addition.
+
+
+--------------------------------------------------------------------------------
+§ 11  Availability, maintenance, force majeure
+--------------------------------------------------------------------------------
+
+(1) C2C endeavours to provide the Services with as few interruptions as possible,
+    but — unless expressly otherwise agreed in an annex —
+    does not owe a specific availability quota.
+
+(2) Maintenance work, updates and disruptions not attributable to C2C
+    (including failures of subcontractors, networks or banks)
+    may temporarily impair use.
+
+(3) For force majeure and official interventions not attributable to C2C,
+    performance obligations are suspended for the duration of the disruption.
+
+
+--------------------------------------------------------------------------------
+§ 12  Liability (framework)
+--------------------------------------------------------------------------------
+
+(1) C2C is liable without limitation for intent and gross negligence.
+
+(2) In the event of slight negligence, C2C is liable only
+    a) for injury to life, body or health, and
+    b) for breach of material contractual obligations (cardinal obligations),
+       limited to the contract-typical, foreseeable damage.
+
+(3) Otherwise liability is — where legally permissible — excluded.
+    This applies in particular to indirect damage, lost profit and
+    business interruption, unless paragraph 1 or paragraph 2 apply.
+
+(4) Mandatory statutory liability (e.g. product liability) remains unaffected.
+
+(5) Service-specific liability provisions (e.g. regarding bank data, marketplace
+    intermediation or tradesperson services) in the annexes prevail for the
+    respective scope of application or supplement this provision.
+
+
+--------------------------------------------------------------------------------
+§ 13  Changes to the T&Cs
+--------------------------------------------------------------------------------
+
+(1) C2C may change these T&Cs (including annexes) insofar as this is necessary due to
+    legal, technical or business development
+    and does not unreasonably disadvantage the user.
+
+(2) The user will be informed of material changes in an appropriate manner
+    (e.g. in-app notice, login prompt, email). Further use after
+    effectiveness may be made dependent on renewed consent
+    (§ 5(3)).
+
+
+--------------------------------------------------------------------------------
+§ 14  Final provisions
+--------------------------------------------------------------------------------
+
+(1) The law of the Federal Republic of Germany applies, excluding the
+    UN Convention on Contracts for the International Sale of Goods. Mandatory consumer protection
+    provisions of the country of residence remain unaffected vis-à-vis consumers, where applicable.
+
+(2) If the user is a merchant, a legal entity under public law or
+    a special fund under public law, the place of jurisdiction for all
+    disputes arising from the contractual relationship is Mönchengladbach, where
+    legally permissible.
+
+(3) Should individual provisions be or become invalid, the
+    validity of the remaining provisions remains unaffected.
+
+(4) The EU Commission provides a platform for online dispute resolution:
+    https://ec.europa.eu/consumers/odr/
+    C2C is not obliged and is generally not willing to participate in
+    dispute resolution proceedings before a consumer arbitration board,
+    unless there is a statutory obligation.
+
+
+================================================================================
+PART B – ANNEXES (SERVICE-SPECIFIC)
+================================================================================
+
+
+################################################################################
+ANNEX 1 – C2C CLOUD
+################################################################################
+
+A1.1  Applicability
+
+This Annex 1 applies in addition to the Framework T&Cs as soon as the user uses
+C2C Cloud (registration, login, identity management, activation
+or switching between portfolio applications via the Cloud).
+
+
+A1.2  Subject matter of the contract
+
+The subject matter is the provision of C2C Cloud as digital infrastructure
+and identity service, in particular:
+
+• central authentication and session management
+• management of user profile and account data in the Cloud context
+• enabling complementary use of multiple C2C applications
+  with the same identity (where activated)
+• technical interfaces / SDKs for connecting the applications
+• where applicable security functions (e.g. 2FA, passkeys)
+• connection to the C2C Authenticator App for generating
+  one-time codes (see Annex 5), where set up by the user
+
+The functional performance of the individual applications (Immoverwaltung,
+Handwerker, C2C Authenticator, etc.) is not the subject of this
+Annex 1, but of the respective App annex.
+
+
+A1.3  Conclusion of contract
+
+The Cloud user agreement comes into existence through registration or first
+login and the associated acceptance of the Framework T&Cs as well as this
+Annex 1. Use of individual Apps additionally requires acceptance
+of the respective App annex (§ 5 Framework T&Cs).
+
+
+A1.4  Prices
+
+Basic use of C2C Cloud for login and identity management may
+be free of charge or covered within the App tariffs. Any
+separate Cloud tariffs, quotas or enterprise services are
+shown separately. Billing of paid App services is based
+on the respective App annex.
+
+
+A1.5  Complementary use / separation of contracts
+
+(1) The Cloud creates the technical possibility to use multiple services;
+    it does not automatically create a contract for all portfolio Apps.
+
+(2) Each App remains an independent service offering with its own annex,
+    own service description and — where applicable — own
+    billing.
+
+(3) Termination or ending of an App leaves Cloud use and
+    other Apps unaffected, unless the entire user account is deleted.
+    Deletion of the Cloud/user account may end access to all
+    connected Apps.
+
+
+A1.6  Availability and data
+
+(1) C2C endeavours to provide stable authentication and session management.
+    Temporary outages may impair login to dependent Apps.
+
+(2) The user is responsible for securing their access paths (email access,
+    2FA devices).
+
+(3) After account deletion, Cloud access credentials and related
+    identity data are deleted or blocked in accordance with the privacy policy,
+    unless statutory retention obligations exist.
+
+
+A1.7  Liability (Cloud)
+
+In addition to § 12 Framework T&Cs: C2C is not liable for damage that arises solely
+because the user inadequately protects access credentials or
+grants third parties access to their end device / 2FA means, unless
+C2C is responsible for this.
+
+
+################################################################################
+ANNEX 2 – PROPERTY MANAGEMENT (ProMan / Immoverwaltung)
+################################################################################
+
+A2.1  Applicability
+
+This Annex 2 applies in addition to the Framework T&Cs for use of the
+Immoverwaltung application (also “ProMan”). If the user additionally uses the
+account information service, Annex 4 applies in addition.
+
+
+A2.2  Subject matter of the contract
+
+The subject matter of the contract is the provision of digital
+services within the Immoverwaltung App, in particular the
+management of property objects as well as bookable add-on services
+(e.g. document creation/dispatch, Drive, OCR/scan functions,
+billing aids, rent receipt monitoring via account information).
+
+
+A2.3  Conclusion of contract
+
+(1) A contract comes into existence immediately through the user’s active action in
+    the App. This occurs by adding a property
+    (start of subscription) or by actively using/booking an
+    add-on service.
+
+(2) Automation: By performing the action (e.g. creating a
+    property) the user bindingly declares acceptance of the contract. The
+    service is provided immediately.
+
+(3) Confirmation: A purchase confirmation may be sent by email, but
+    is not a prerequisite for the effectiveness of the contract.
+
+
+A2.4  Prices and value added tax
+
+(1) Price structure: The prices for adding a property
+    (monthly subscription price) as well as for add-on services are
+    plus the applicable statutory value added tax.
+
+(2) Price view: The user may at any time view the currently
+    applicable prices as well as the paid services already used
+    within the App.
+
+(3) Billing: Add-on services are billed in addition to the monthly
+    base price of the property subscriptions (unless settled through add-on services via a specific monthly subscription price).
+
+
+A2.5  Payment
+
+We offer payment by SEPA direct debit. The account is charged
+automatically. We accept payments from accounts within the
+European Union (EU). Technical processing may be via Stripe or
+comparable payment service providers.
+
+
+A2.6  Information on the right of withdrawal
+
+Right of withdrawal for property subscriptions
+
+(1) In principle, withdrawal of an individual property
+    subscription is possible at any time until the next regular billing month.
+
+(2) Withdrawal within this period is possible under the following conditions:
+    • Duplicate entry: If a property was accidentally created multiple times.
+    • System error: In the event of technical errors on our part.
+    • Demonstrable errors: If you can demonstrate that creation
+      of the property was based on an unintentional error (e.g. faulty
+      data transmission).
+
+Exclusion of the right of withdrawal for used services
+
+(3) For all paid services there is no
+    right of withdrawal. By using these services you expressly agree
+    that we begin performance of the service
+    immediately and that you lose your right of withdrawal upon complete
+    performance or provision of the service.
+
+
+A2.7  Term and termination
+
+(1) Term: i. Each added property object creates an
+    independent subscription with monthly term. ii. For a specific monthly subscription plan, the term listed in the respective separate subscription agreement is to be applied. 
+
+(2) Renewal: i. The subscription renews automatically by
+    one further month in each case unless terminated. ii. For a specific monthly subscription plan as regulated under item 1.ii in the separate subscription agreement.
+
+(3) Termination: i. Termination (deletion/deactivation of the property) is
+    possible at any time effective at the end of the current billing month directly in the App.
+    ii. For a specific monthly subscription plan as regulated under items 1.ii and 2.ii in the separate subscription agreement.
+
+
+
+A2.8  User duties (Immoverwaltung)
+
+(1) The user ensures that tenant and property data are maintained correctly
+    and that they are authorised to process these data.
+
+(2) Extracts, certificates, statements and other documents generated via the App
+    must be checked by the user for accuracy before they are
+    passed on to third parties.
+
+(3) The App does not replace individual legal, tax or
+    financial advice.
+
+
+A2.9  Liability (Immoverwaltung)
+
+(1) The liability provision under § 12 of the Framework T&Cs applies.
+
+(2) Clarification: We are liable without limitation for intent and gross
+    negligence. In the event of slight negligence we are liable only for injury
+    to life, body or health as well as for breach of
+    material contractual obligations (cardinal obligations), limited to the
+    contract-typical, foreseeable damage.
+
+(3) For content that the user enters themselves or takes over from third-party systems,
+    as well as for the substantive accuracy of tenancies,
+    statements and letters, the user bears responsibility, unless
+    C2C is responsible for the error.
+
+(4) For liability in connection with account information see Annex 4.
+
+
+A2.10  Add-on services (selection)
+
+Depending on activation, the following add-on functions in particular may
+be part of the service:
+
+• Document creation and dispatch to tenants
+• File storage (Drive) and upload
+• OCR/scan functions
+• Statistics and evaluations within the App
+• Rent receipt monitoring via account information service (Annex 4)
+
+For add-on services the prices displayed in the App and where applicable
+special terms of use upon booking apply.
+
+
+################################################################################
+ANNEX 3 – HANDWERKER
+################################################################################
+
+A3.1  Applicability
+
+This Annex 3 applies in addition to the Framework T&Cs for use of the
+“Handwerker” application (C2C’s maintenance/repair marketplace).
+
+
+A3.2  Subject matter of the contract / role of C2C
+
+(1) The Handwerker App is a digital platform for intermediating and
+    organising maintenance, servicing and trades orders
+    between
+    • clients (in particular landlords / property managers) and
+    • service providers (tradespeople / service providers, e.g. plumbing,
+      electricians, caretakers and other trades).
+
+(2) C2C provides the technical platform (posting of orders,
+    offers/bids, milestones, media uploads, status management,
+    ratings, optional document/letter services).
+
+(3) C2C does not itself become a contracting party to the works/services contract between
+    client and tradesperson, unless expressly otherwise
+    agreed. The contract for the trades performance comes into existence
+    exclusively between client and tradesperson.
+
+
+A3.3  User roles
+
+• Landlord / client: creates orders, reviews offers, accepts,
+  confirms progress
+• Manager / administrator: acts — where activated — on behalf of or for
+  assigned landlords
+• Tradesperson / worker: sees matching orders, submits bids, performs
+  accepted orders and documents milestones
+
+
+A3.4  Conclusion of contract with C2C (platform)
+
+(1) The user agreement for the Handwerker platform comes into existence through
+    registration/login and acceptance of this Annex 3 as well as — where
+    applicable — through activation of paid functions.
+
+(2) Posting an order, submitting a bid or accepting
+    a bid simultaneously establishes the corresponding contractual
+    relationships between the participating users (client ↔ tradesperson).
+
+
+A3.5  Orders, bids, performance
+
+(1) Clients describe the order truthfully (trade, location/
+    area of deployment, problem description, media).
+
+(2) Tradespeople submit binding bids only if they are professionally and legally
+    able to perform (qualification, insurance,
+    required licences).
+
+(3) After acceptance of a bid the parties are obliged to perform the order
+    in accordance with the contract. Milestones, media and status information in the
+    App serve documentation; they do not replace legally
+    prescribed formal requirements where such exist.
+
+(4) Ratings must be factual and truthful. Manipulative or
+    unlawful ratings may be removed.
+
+
+A3.6  No escrow / no disbursement of trades remuneration by C2C
+
+(1) The App does not serve as a payment service for forwarding
+    trades remuneration from the client to the tradesperson. Payments between the
+    parties take place outside the platform under their own responsibility,
+    unless C2C expressly offers and activates a payment processing service.
+
+(2) C2C assumes no guarantee for the solvency of the parties and
+    no collection obligation.
+
+
+A3.7  Prices and platform fees
+
+(1) Remuneration for the trades performance: is agreed between client and
+    tradesperson.
+
+(2) Platform/add-on fees of C2C: result from the App display
+    (e.g. optional letters / document services at the price shown in the App,
+    currently typically €2 per letter plus
+    VAT, where shown).
+
+(3) Where a SEPA mandate setup is required for clients,
+    this serves billing of platform fees / add-on services.
+    Whether and when charges occur is governed by the billing logic
+    displayed in the App.
+
+
+A3.8  Payment to C2C
+
+Where platform fees arise, § 7 Framework T&Cs (SEPA / Stripe)
+applies accordingly.
+
+
+A3.9  Term and termination
+
+(1) The platform user agreement runs for an indefinite period and may be
+    ended by the user through account deletion or cessation of use,
+    unless outstanding platform claims exist.
+
+(2) Open orders between users remain unaffected by ending of the
+    platform contract; the parties must settle these themselves.
+    C2C may restrict technical access to ongoing orders
+    after account deletion.
+
+
+A3.10  Duties and indemnification
+
+(1) Tradespeople warrant that they are authorised to practise their trade
+    and maintain required insurance.
+
+(2) Clients warrant that they are authorised to place the order
+    (ownership / management authority) and clarify access rights to the property.
+
+(3) Users indemnify C2C against third-party claims arising from unlawful
+    content, inaccurate information or defective performance of the
+    trades service, unless C2C is responsible for the breach.
+
+
+A3.11  Liability (Handwerker App)
+
+(1) § 12 Framework T&Cs applies.
+
+(2) C2C is not liable for the quality, punctuality, expertise or
+    lawfulness of services performed by tradespeople and not for
+    damage arising from the contractual relationship between client and
+    tradesperson, unless C2C has intentionally or with gross negligence
+    breached its own duty.
+
+(3) C2C is not liable for the accuracy of user information, ratings or
+    uploaded media.
+
+
+A3.12  Withdrawal / consumers
+
+Where consumers book platform add-on services: Upon start of
+performance after express consent and knowledge of the loss of the
+right of withdrawal upon complete performance, the
+right of withdrawal may lapse. Details are shown upon booking.
+
+
+
+################################################################################
+ANNEX 4 – ACCOUNT INFORMATION SERVICE / BANKSAPI
+(Add-on service to Immoverwaltung)
+################################################################################
+
+A4.1  Applicability and purpose
+
+(1) This Annex 4 applies only if the user within Immoverwaltung
+    uses the account information service (AIS) for rent receipt monitoring or
+    links a bank connection via the BANKSAPI flow.
+
+(2) The purpose is retrieval of account information (in particular account master data,
+    balances and transactions) for assignment of incoming payments to expected
+    rent payments and for display in Immoverwaltung.
+
+
+A4.2  Integration of BANKSapi / REG/Protect
+
+(1) The account information service is provided technically and regulatorily by
+    BANKSapi Technology GmbH, Pettenkoferstr. 35, 80336 Munich
+    (BaFin-supervised payment service provider).
+
+(2) The “REG/Protect” or
+    “PSD2-License-as-a-Service” model is used. A separate ZAG licence of C2C is not
+    required for this. Processes and performance of payment services in the
+    regulated area are determined by BANKSapi.
+
+(3) C2C and Immoverwaltung never receive access to the
+    strong customer authentication credentials (bank access credentials) of the user.
+    These are entered and processed exclusively in systems/websites of BANKSapi or
+    the bank.
+
+
+A4.3  Allocation of responsibility
+
+(1) Substantive, operational and legal responsibility for the
+    payment service (AIS), the BANKSAPI API and the data processing required for this
+    up to the data handover point lies with BANKSapi.
+
+(2) From handover of the retrieved account data to Immoverwaltung, C2C is responsible for
+    further processing in the App (storage, display,
+    rent matching).
+
+(3) Responsibility for operating the Immoverwaltung application itself
+    lies with C2C.
+
+
+A4.4  Consents and BANKSapi terms of use
+
+(1) In the BANKSAPI/REG/Protect flow, BANKSapi obtains the legally required
+    consents (in particular under § 59(2) ZAG), including
+    consent to encrypted transmission of account information
+    to C2C.
+
+(2) Vis-à-vis the user, the user T&Cs and privacy notices of BANKSapi
+    incorporated by BANKSapi apply in addition.
+
+(3) By activating the bank link in Immoverwaltung, the user
+    additionally agrees that C2C processes the handed-over account information for the purpose of
+    rent receipt monitoring and related App functions.
+
+
+A4.5  SCA / update
+
+BANKSapi performs the regulatorily required strong customer authentication
+(SCA) at the prescribed intervals. The user cooperates therein.
+Without successful authentication / update, retrieval of
+account data may not occur or the connection may be interrupted.
+
+
+A4.6  No advice; no guarantee for bank data
+
+(1) Account information originates from the account-holding banks. Neither BANKSapi
+    nor C2C guarantee completeness, currency or freedom from error of the
+    data supplied by third parties.
+
+(2) Rent receipt monitoring is an aid. It does not replace the
+    user’s own review of incoming payments.
+
+(3) C2C does not provide investment or financial advice; account and transaction data
+    do not constitute a recommendation.
+
+
+A4.7  Cooperation and prohibited use
+
+(1) The user may not attempt to spy out bank access credentials, circumvent the
+    BANKSAPI process or abusively use payment services.
+
+(2) Use of the AIS is limited to the intended purpose of
+    Immoverwaltung (rent receipt monitoring / account overview in the App context).
+
+
+A4.8  Withdrawal / ending of the bank link
+
+(1) The user may disconnect/delete the bank connection in the App and thereby
+    end further processing of new retrievals for the future.
+
+(2) Withdrawal of consent vis-à-vis BANKSapi is governed by the
+    processes and provisions there.
+
+(3) Data already lawfully processed may remain stored in accordance with the
+    privacy policy and statutory retention obligations.
+
+
+A4.9  Liability (account information service)
+
+(1) For the payment service up to the data handover point, the
+    responsibilities and liability rules in relation to BANKSapi apply according
+    to the BANKSAPI terms.
+
+(2) C2C is liable for further processing in Immoverwaltung under § 12
+    Framework T&Cs / A2.9. C2C is in particular not liable for damage due to
+    incorrect or incomplete bank data of third parties, unless C2C is responsible
+    for the error.
+
+(3) In the event of slight negligence, the limitation to
+    contract-typical, foreseeable damage within the scope of cardinal obligations remains.
+
+
+A4.10  Payment initiation service (PIS)
+
+A payment initiation service is currently not the subject of this annex, unless
+it is separately activated in the App and accepted by the user.
+Upon activation these T&Cs will be supplemented with corresponding provisions.
+
+
+################################################################################
+ANNEX 5 – C2C AUTHENTICATOR (2FA)
+################################################################################
+
+A5.1  Applicability
+
+This Annex 5 applies in addition to the Framework T&Cs as soon as the user
+installs, sets up or uses the “C2C Authenticator” application for
+two-factor authentication for C2C services.
+
+
+A5.2  Subject matter of the contract
+
+(1) The C2C Authenticator App is a two-factor authenticator application.
+    It serves to store authenticator keys / secrets (e.g. via QR code or
+    manual entry) locally and to generate time-based
+    one-time passwords (OTP) from them.
+
+(2) Typical functionality:
+    • Storage of a secret key/secret on the user’s device
+    • Display of a 6-digit code
+    • automatic change of the code at short intervals
+      (typically every 30 seconds; TOTP method)
+
+(3) The App does not replace a password and is not a password manager for
+    arbitrary access credentials. It serves the second authentication factor
+    for activated C2C services (and where applicable other TOTP accounts added by the user themselves,
+    where the App technically allows this).
+
+
+A5.3  Conclusion of contract
+
+The user agreement for the C2C Authenticator App comes into existence through installation
+or first use and the associated acceptance of this Annex 5
+(as well as the Framework T&Cs). Linking to a C2C account / a
+portfolio App may require additional confirmations in the respective App.
+
+
+A5.4  Prices
+
+The C2C Authenticator App is — unless otherwise shown in the App —
+provided free of charge. Any future paid add-on functions
+are shown separately and require the user’s consent.
+
+
+A5.5  Local storage and user responsibility
+
+(1) Keys/secrets and generated codes are processed as intended on the
+    user’s end device. C2C has no ongoing access to
+    the user’s locally stored authenticator secrets, unless
+    the user themselves uses a synchronisation or backup function that
+    is expressly offered and accepted.
+
+(2) The user alone is responsible for:
+    • securing their device (lock code, biometrics, OS updates)
+    • backup / recovery of their authenticator entries
+      (where supported by the App or done by themselves)
+    • protection against loss, theft or unauthorised use of the device
+    • safe custody of any recovery codes of the
+      respective services
+
+(3) Device loss or deletion of the App without backup may mean that
+    the user can no longer log in via 2FA. Recovery
+    of access to the respective C2C services then takes place via the
+    account recovery routes provided there (e.g. support / reset),
+    not via reconstruction of the local secrets by C2C.
+
+
+A5.6  Cooperation and security
+
+(1) The user may not disclose authenticator secrets and one-time codes to unauthorised
+    third parties and may not share screenshots / exports unsecured.
+
+(2) If compromise of the device or secrets is suspected, the
+    user should immediately reset the 2FA settings of the affected services
+    or contact support.
+
+(3) The device clock should be set correctly (ideally automatically),
+    as time-based codes may otherwise be invalid.
+
+
+A5.7  No guarantee for third-party accounts
+
+Where the user also uses the Authenticator App for non-C2C services,
+this is at their own responsibility. C2C does not owe compatibility
+with all third-party systems and is not liable for their
+authentication decisions.
+
+
+A5.8  Term and ending
+
+(1) Use runs for an indefinite period and ends with uninstallation of the
+    App or deletion of the entries by the user.
+
+(2) Ending Authenticator use leaves existing contracts for
+    other portfolio Apps unaffected; the user must where applicable set up an alternative
+    2FA method for those Apps if 2FA continues to be required.
+
+
+A5.9  Liability (Authenticator)
+
+(1) § 12 of the Framework T&Cs applies.
+
+(2) C2C is in particular not liable for damage from device loss, missing
+    backup, disclosure of codes/secrets by the user or from
+    use of insecure/jailbroken/rooted devices, unless C2C is responsible
+    for this.
+
+(3) C2C does not owe success to the effect that a particular login is always
+    possible if the user’s device, clock, secret or network connection
+    is faulty.
+
+
+================================================================================
+APPENDIX – OVERVIEW “WHAT APPLIES TO WHOM?”
+================================================================================
+
+Service used                             | Applicable parts
+-----------------------------------------+----------------------------------
+C2C Cloud only (login/identity)          | Part A + Annex 1
+C2C Authenticator (2FA)                  | Part A + Annex 5
+                                         | (+ Annex 1 if Cloud-linked)
+Immoverwaltung without bank connect      | Part A + Annex 1 (if Cloud)
+                                         | + Annex 2
+Immoverwaltung with bank connect (AIS)   | Part A + Annex 1 (if Cloud)
+                                         | + Annex 2 + Annex 4
+Handwerker                               | Part A + Annex 1 (if Cloud)
+                                         | + Annex 3
+Immoverwaltung + Handwerker              | Part A + Annex 1 + 2 + 3
+                                         | (+ 4 with AIS)
++ Authenticator additionally             | each + Annex 5

@@ -1,12 +1,27 @@
 # c2c_kit_example
 
-Local harness for the kit. Uses `C2cApp.ppm` and English (`Locale('en')`).
+Local harness for `c2c_kit_flutter`. Depends on the kit via `path: ../`, so edits under the package `lib/` are what this app runs.
 
 ```bash
 cd example
 flutter run
 ```
 
-Sign in with a password or **Continue with passkey**. The signed-in screen opens **Passkeys** (`showC2cPasskeySettings`) with the cloud access token. Logout keeps the email and returns to login.
+## Why kit `lib/` changes may not show up
 
-Passkey create and sign-in work in Chrome when `web/index.html` loads `bundle.js` before Flutter. Restart the web run after changing that file. The browser only completes the ceremony when the page origin is the relying party domain. `localhost` can show **Continue with passkey** and **Create passkey**, then refuse the prompt. Phone apps still need this example’s bundle id on the relying party’s Associated Domains and Digital Asset Links.
+1. **Hot reload is not enough** for most package changes. Do a **hot restart** (`R` in the terminal) or stop and `flutter run` again.
+2. Product apps (ppm, maintenance, …) usually pin a **git tag**, not this path. They only see published kit commits after bumping `ref` and `flutter pub get`.
+3. Web: changes to `web/index.html` / `bundle.js` need a **full stop/start**, not hot restart.
+
+## Harness flow
+
+1. **App picker** — choose ProMan (`ppm`), Handwerker (`maintenance`), or C2C Authenticator.
+2. **App screen** — buttons open the same kit widgets hosts use:
+   - `C2cLoginScreen` / `C2cSignUpScreen` / `C2cForgotPasswordScreen`
+   - Privacy / Terms
+   - After sign-in: `showC2cPasskeySettings`, `showC2cTwoFaSetup`
+3. Toggle **EN / DE** on the harness app bar to preview kit copy.
+
+Each open passes the selected `C2cApp` (and thus `Application-ID`) so branding and API headers match that product.
+
+Passkey create/sign-in work in Chrome when `web/index.html` loads `bundle.js` before Flutter. The browser only completes the ceremony on the relying-party domain; `localhost` can show the controls and then refuse the prompt.

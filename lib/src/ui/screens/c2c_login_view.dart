@@ -16,7 +16,6 @@ import '../widgets/custom_section_title.dart';
 import '../widgets/custom_text_field.dart';
 import '../widgets/kit_pin_field.dart';
 import '../widgets/kit_surface_card.dart';
-import '../widgets/kit_legal_links_footer.dart';
 import 'c2c_forgot_password_view.dart';
 
 /// Reusable login form. Host apps wrap this in their own route.
@@ -29,20 +28,25 @@ class C2cLoginView extends StatefulWidget {
     this.locale = KitL10n.defaultLocale,
     this.onSignUp,
     this.initialEmail,
+    this.initialDisplayName,
     this.initialPassword,
     this.isDebugMode = false,
   });
 
   final C2cApp app;
   final Locale locale;
-  final Future<void> Function(AuthTokens tokens, String email) onSuccess;
+  final Future<void> Function(AuthTokens tokens, String email, [String? displayName])
+      onSuccess;
 
   /// Called after a passkey sign-in. The button is hidden when this is null.
-  final Future<void> Function(AuthTokens tokens, String email)?
-  onPasskeySuccess;
+  final Future<void> Function(AuthTokens tokens, String email, [String? displayName])?
+      onPasskeySuccess;
 
   final VoidCallback? onSignUp;
   final String? initialEmail;
+
+  /// Prefills the optional PPM name field and drives the personalized greeting.
+  final String? initialDisplayName;
 
   /// Pre-fills the password field. Used by the example harness.
   final String? initialPassword;
@@ -58,12 +62,21 @@ class _C2cLoginViewState extends State<C2cLoginView> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
+  TextEditingController? _displayNameController;
   bool _loading = false;
   bool _passkeyFlow = false;
   bool _passkeysSupported = false;
   bool _autoPasskeyAttempted = false;
 
   KitL10n get _l10n => KitL10n(widget.locale);
+
+  bool get _askDisplayName => widget.app == C2cApp.ppm;
+
+  String? get _displayNameOrNull {
+    final String? raw = _displayNameController?.text.trim();
+    if (raw == null || raw.isEmpty) return null;
+    return raw;
+  }
 
   bool get _shouldAutoPasskey {
     final String email = (widget.initialEmail ?? '').trim();
@@ -80,6 +93,11 @@ class _C2cLoginViewState extends State<C2cLoginView> {
     _passwordController = TextEditingController(
       text: widget.initialPassword ?? (debug ? 'c2C@123456' : ''),
     );
+    if (_askDisplayName) {
+      _displayNameController = TextEditingController(
+        text: widget.initialDisplayName ?? '',
+      );
+    }
     if (widget.onPasskeySuccess != null) {
       _loadPasskeySupport();
     }
@@ -101,6 +119,7 @@ class _C2cLoginViewState extends State<C2cLoginView> {
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
+    _displayNameController?.dispose();
     super.dispose();
   }
 
@@ -143,7 +162,7 @@ class _C2cLoginViewState extends State<C2cLoginView> {
 
       switch (result) {
         case LoginSuccess(:final tokens):
-          await widget.onSuccess(tokens, email);
+          await widget.onSuccess(tokens, email, _displayNameOrNull);
         case LoginRequires2Fa challenge:
           final loginSucess = await C2cLoginTwoFaView.show(
             context,
@@ -154,7 +173,11 @@ class _C2cLoginViewState extends State<C2cLoginView> {
             email: email,
           );
           if (loginSucess != null && mounted) {
-            await widget.onSuccess(loginSucess.tokens, email);
+            await widget.onSuccess(
+              loginSucess.tokens,
+              email,
+              _displayNameOrNull,
+            );
           }
 
         case LoginFailure(:final message):
@@ -189,7 +212,11 @@ class _C2cLoginViewState extends State<C2cLoginView> {
       if (!mounted) return;
       switch (result) {
         case PasskeyAuthSuccess(:final tokens):
-          await widget.onPasskeySuccess?.call(tokens, email);
+          await widget.onPasskeySuccess?.call(
+            tokens,
+            email,
+            _displayNameOrNull,
+          );
         case PasskeyAuthCancelled():
           break;
         case PasskeyAuthFailure(:final message):
@@ -264,12 +291,18 @@ class _C2cLoginViewState extends State<C2cLoginView> {
   @override
   Widget build(BuildContext context) {
     final l10n = _l10n;
+    final TextEditingController? nameController = _displayNameController;
 
     return C2cAuthShell(
       app: widget.app,
       locale: widget.locale,
-      title: l10n.welcomeTo(widget.app.name),
-      subtitle: widget.app.punchLine(widget.locale),
+      showPunchLine: false,
+      title: l10n.loginTitle(
+        widget.app,
+        displayName: _askDisplayName
+            ? (nameController?.text ?? widget.initialDisplayName)
+            : null,
+      ),
       child: KitSurfaceCard(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -279,6 +312,16 @@ class _C2cLoginViewState extends State<C2cLoginView> {
               key: _formKey,
               child: Column(
                 children: [
+                  if (nameController != null) ...[
+                    CustomTextField(
+                      label: l10n.name,
+                      l10n: l10n,
+                      controller: nameController,
+                      prefixIcon: Icons.person_outline,
+                      onChanged: (_) => setState(() {}),
+                    ),
+                    const SizedBox(height: AppDimensions.spacing16),
+                  ],
                   CustomTextField(
                     label: l10n.emailAddress,
                     l10n: l10n,
@@ -340,7 +383,6 @@ class _C2cLoginViewState extends State<C2cLoginView> {
                 onPressed: widget.onSignUp,
               ),
             ],
-            KitLegalLinksFooter(locale: widget.locale),
           ],
         ),
       ),
@@ -358,6 +400,7 @@ class C2cLoginScreen extends StatelessWidget {
     this.locale = KitL10n.defaultLocale,
     this.onSignUp,
     this.initialEmail,
+    this.initialDisplayName,
     this.initialPassword,
     this.isDebugMode = false,
     this.handleTwoFaInternally = true,
@@ -365,12 +408,20 @@ class C2cLoginScreen extends StatelessWidget {
 
   final C2cApp app;
   final Locale locale;
-  final Future<void> Function(AuthTokens authTokens, String email) onSuccess;
-  final Future<void> Function(AuthTokens authTokens, String email)?
-  onPasskeySuccess;
+  final Future<void> Function(
+    AuthTokens authTokens,
+    String email, [
+    String? displayName,
+  ]) onSuccess;
+  final Future<void> Function(
+    AuthTokens authTokens,
+    String email, [
+    String? displayName,
+  ])? onPasskeySuccess;
 
   final VoidCallback? onSignUp;
   final String? initialEmail;
+  final String? initialDisplayName;
   final String? initialPassword;
   final bool isDebugMode;
   final bool handleTwoFaInternally;
@@ -386,6 +437,7 @@ class C2cLoginScreen extends StatelessWidget {
         onPasskeySuccess: onPasskeySuccess,
         onSignUp: onSignUp,
         initialEmail: initialEmail,
+        initialDisplayName: initialDisplayName,
         initialPassword: initialPassword,
         isDebugMode: isDebugMode,
       ),
@@ -530,6 +582,7 @@ class _C2cLoginTwoFaViewState extends State<C2cLoginTwoFaView> {
             locale: widget.locale,
             title: l10n.twoFactorAuth,
             compact: true,
+            showPunchLine: false,
           ),
           const SizedBox(height: AppDimensions.spacing24),
         ],

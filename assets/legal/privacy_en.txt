@@ -1,0 +1,515 @@
+
+--------------------------------------------------------------------------------
+1. INTRODUCTION
+--------------------------------------------------------------------------------
+
+Welcome to the privacy policy of the Immoverwaltung app (also “ProMan”,
+hereinafter the “App” or “Service”).
+
+Protecting your personal data is of high importance to us.
+This policy informs you about which personal data we collect, process and
+store in connection with the use of the App, for which purposes this is done,
+on which legal basis, to whom data are disclosed, and which rights you have.
+
+Processing is carried out in accordance with the General Data Protection
+Regulation (GDPR), the German Federal Data Protection Act (BDSG) and — where
+account information is concerned — the requirements of the German Payment
+Services Supervision Act (ZAG) and PSD2.
+
+
+--------------------------------------------------------------------------------
+2. CONTROLLER
+--------------------------------------------------------------------------------
+
+The controller responsible for data processing within the Immoverwaltung app
+is:
+
+C2C Softwareentwicklung Günaydin Einzelunternehmen - also referred to as "C2C" or "C2C Tech" 
+Owner: Mehmet Günaydin
+Nobelstr. 3–5
+41189 Mönchengladbach
+Germany
+
+Email (privacy / support):
+  serhanma.ozgul@c2c-tech.com
+  
+
+--------------------------------------------------------------------------------
+3. DEFINITIONS (BRIEF)
+--------------------------------------------------------------------------------
+
+• Personal data: any information relating to an identified or identifiable
+  natural person (Art. 4 No. 1 GDPR).
+• Processing: any operation performed on personal data (collection, storage,
+  use, transmission, erasure, etc.).
+• Controller: the person who alone or jointly determines the purposes and
+  means of processing.
+• User: registered users of the App (typically landlords / property managers).
+• Affected third parties: in particular tenants and other persons whose data
+  users store in the App.
+
+
+--------------------------------------------------------------------------------
+4. PURPOSE OF THE APP AND OVERVIEW OF PROCESSING
+--------------------------------------------------------------------------------
+
+The App is used for digital property and tenancy management, in particular:
+
+• User account and authentication
+• Management of properties, units and tenancies
+• Storage and management of tenant data and contract data
+• Document creation, document storage (“Drive”) and dispatch
+• OCR/scan functions for text recognition from documents/images
+• Billing / annual statements and related auxiliary data
+• Rent receipt monitoring via account information (account information service)
+• Billing of App usage / SEPA direct debit (Stripe)
+• Support and troubleshooting
+• on the web version: technical provision and reach measurement
+
+Without the data required in each case, individual functions cannot be
+provided or can only be provided to a limited extent.
+
+
+--------------------------------------------------------------------------------
+5. CATEGORIES OF PERSONAL DATA
+--------------------------------------------------------------------------------
+
+5.1 Data of registered users (landlords / administrators)
+
+• Master data: first name, last name, email address, postal address (street,
+  house number, postcode, city), gender/salutation (where provided)
+• Access data: password (stored only encrypted / hashed),
+  authentication and session tokens
+• Role information (e.g. landlord / admin), linking codes
+• Payment status / activation of App usage (e.g. paymentcheck)
+• Optional: two-factor authentication, passkeys / biometric
+  device unlock (Face ID / device biometrics — biometric
+  raw data remain on the device and are not stored by us)
+• Technical usage data: IP address (server-side in logs), device/
+  browser information, access timestamps, language setting
+
+5.2 Data of tenants and other third parties (entered by the user)
+
+Users may store personal data of third parties in the App. This may
+include in particular:
+
+• Name, first name; where applicable spouse (name, first name)
+• Email address, telephone number
+• ID/identification number (id_number), salutation/gender
+• Number of persons in the household, marital status
+• Company name / designation as a legal entity
+• Tenancy data (start/end, rent, deposit, due date,
+  rent increases, payment status)
+• Address data of the rented property
+• For annual statements: temporary personal details (name, periods,
+  area/unit reference)
+• Communication content when sending documents (recipient address,
+  subject, message, attachment)
+
+Important notice to users: Anyone who enters third-party data into the App
+is responsible for ensuring that a sufficient legal basis exists vis-à-vis
+those persons (e.g. contract, legitimate interest,
+consent) and that the data subjects are — where required —
+informed about the processing. Users are responsible for the
+lawfulness of the third-party data they enter.
+
+5.3 Property data
+
+• Address and master data of properties/objects and units
+  (may be indirectly personal if they can be attributed
+  to a person)
+
+5.4 Bank and account data via the account information service (BANKSapi)
+
+After successful account linking and data handover we process
+in particular:
+
+• IBAN, BIC
+• Account holder, bank/product designation, account status
+• Account balances / balances (where provided)
+• Transaction data: amount, booking/payment date, counterparty,
+  counterparty IBAN, remittance information / purpose, technical
+  transaction identifiers
+• Technical connection data of the bank link (e.g. access_id,
+  product_id, provider_id, connection status, last synchronisation)
+• Tenant ↔ bank account assignments for rent matching (expected amounts,
+  tolerances, matching rules, reminder configuration)
+
+Bank access credentials (online banking login / strong customer
+authentication credentials) are not collected by us and are not
+transmitted to us. These are entered and processed exclusively at BANKSapi or
+the account-holding bank (see section 7).
+
+5.5 Payment data for App billing (Stripe)
+
+• IBAN and related SEPA mandate/customer data via Stripe
+• Stripe customer and payment-related identifiers
+• Invoice/billing information, where displayed in the App
+
+Card data in the classic sense are — where used — processed by Stripe;
+we do not store complete payment authentication
+data of bank access credentials.
+
+5.6 Documents and files
+
+• Uploaded files and folder structures in Drive
+• Generated documents (e.g. tenancy agreements, certificates, PDFs)
+• Scan/camera images and text content recognised from them via OCR
+  (may contain IDs, addresses and other sensitive information
+  if users scan such documents)
+
+5.7 Device permissions and local data
+
+Depending on platform and function, the App may request:
+
+• Camera (scanning / upload)
+• Photo library / file access
+• Notifications (local reminders, e.g. rent increases)
+• Face ID / biometric device unlock (local only)
+• Microphone (platform-dependent for scan/media functions — only where
+  requested by the operating system)
+
+Locally on the device, secure tokens, email, language setting
+and temporary scan files may among other things be stored.
+
+
+--------------------------------------------------------------------------------
+6. LEGAL BASES FOR PROCESSING
+--------------------------------------------------------------------------------
+
+Unless otherwise stated in an individual case, we base processing on:
+
+a) Art. 6(1)(b) GDPR – performance of a contract / pre-contractual measures
+   (provision of the App, account management, property/tenancy management,
+   document functions, support within the scope of the user agreement)
+
+b) Art. 6(1)(a) GDPR – consent
+   (in particular account information service / retrieval and further processing of
+   account data; where applicable optional web analytics; withdrawal possible at any time)
+
+c) Art. 6(1)(f) GDPR – legitimate interests
+   (IT security, abuse prevention, error analysis, further development
+   of the App, enforcement of legal claims — in each case subject to balancing
+   your interests)
+
+d) Art. 6(1)(c) GDPR – legal obligation
+   (e.g. commercial/tax retention, disclosure to
+   authorities within the legally provided framework)
+
+For the retrieval of account information, the special
+requirements of the ZAG also apply (in particular consent under § 59(2) ZAG), which
+are obtained within the BANKSAPI process.
+
+
+--------------------------------------------------------------------------------
+7. ACCOUNT INFORMATION SERVICE VIA BANKSAPI (PSD2 / REG/PROTECT)
+--------------------------------------------------------------------------------
+
+7.1 Purpose
+
+For automated rent receipt monitoring (matching incoming
+transfers with expected rent payments) we use the
+account information service (AIS) of
+
+  BANKSapi Technology GmbH
+  Pettenkoferstr. 35
+  80336 Munich
+  Germany
+  Website: https://banksapi.de
+  Privacy: https://banksapi.de/datenschutz/
+
+BANKSapi is authorised as a payment service provider and is supervised by the
+Federal Financial Supervisory Authority (BaFin).
+Technical model: REG/Protect (“PSD2-License-as-a-Service”). A separate
+ZAG licence of the App operator is not required for this.
+
+We currently use the account information service. A
+payment initiation service (PIS) is only covered by this policy insofar as it
+is activated in the future and communicated separately.
+
+7.2 Responsibilities (important)
+
+Between BANKSAPI and us there is the following contractual allocation:
+
+• BANKSAPI bears the substantive, operational and legal responsibility
+  for the provision of the payment services (account information service), the
+  API and the data processing required for this up to the
+  data handover point to our systems. This includes in particular
+  login/authentication processes vis-à-vis the bank, strong
+  customer authentication (SCA) and securing of bank access credentials.
+  Our App never receives bank access credentials.
+
+• BANKSAPI obtains the legally required consents of the
+  data subject (in particular under § 59(2) ZAG), including
+  consent to the encrypted transmission of account information
+  to us.
+
+• From handover of the retrieved content data (e.g. account data,
+  transactions) at the data handover point to our application, we are responsible for the
+  further storage and processing of these data in the App.
+  For this further processing we obtain — where
+  required — the user’s consent within the App.
+
+• Substantive and operational responsibility for operating the
+  Immoverwaltung app itself lies with C2C (see section 2).
+
+BANKSAPI’s own terms of use and privacy notices
+apply in addition to the payment service process and are integrated in the BANKSAPI
+web form / REG/Protect flow. Authoritative for BANKSAPI are
+in particular the information available at https://banksapi.de/datenschutz/
+as well as the terms displayed by BANKSAPI to the user.
+
+7.3 Account linking process (simplified)
+
+1. Start of linking in the App
+2. Redirect to the BANKSAPI REG/Protect web form
+3. Bank selection, authentication and SCA exclusively at
+   BANKSAPI / the bank
+4. Return to the App / web dashboard
+5. Selection of the desired account / product
+6. Storage of the link and periodic retrieval of
+   account transactions for rent receipt monitoring
+7. Where necessary renewed SCA / update of the connection
+
+7.4 Legal basis for processing in our App
+
+• Consent (Art. 6(1)(a) GDPR) as well as the ZAG consent obtained in the BANKSAPI flow
+  for retrieval and transmission
+• additionally performance of a contract (Art. 6(1)(b) GDPR), where
+  rent monitoring is part of the booked App service
+
+Consent may be withdrawn at any time with effect for the future
+(e.g. by disconnecting/deleting the bank connection in the App and/or
+via the channels provided by BANKSAPI). Withdrawal does not affect the
+lawfulness of processing carried out until then. Without valid
+consent / an active bank connection, automatic
+rent receipt monitoring cannot (continue to) be provided.
+
+7.5 Storage and use of account data with us
+
+We store and use the handed-over account data only for:
+
+• Display and management of linked accounts
+• Matching of incoming payments with rent expectations
+• Documentation of matches / open items within the App function
+• technical maintenance of the connection (status, sync, error handling)
+
+Use for unrelated marketing purposes does not take place.
+
+
+--------------------------------------------------------------------------------
+8. PAYMENT PROCESSING VIA STRIPE (APP BILLING)
+--------------------------------------------------------------------------------
+
+For billing of App usage (e.g. SEPA direct debit / mandate)
+we use Stripe:
+
+  Stripe Payments Europe, Ltd. / Stripe, Inc.
+  Privacy: https://stripe.com/privacy
+
+In doing so, IBAN, mandate data and Stripe customer identifiers may be processed.
+Legal bases: Art. 6(1)(b) GDPR (performance of contract)
+and where applicable Art. 6(1)(f) GDPR (payment-related fraud prevention).
+
+Stripe may also process data outside the EU/EEA; safeguards
+typically take the form of appropriate guarantees (e.g. standard contractual clauses).
+Please refer to Stripe’s privacy policy for details.
+
+
+--------------------------------------------------------------------------------
+9. AUTHENTICATION AND C2C CLOUD
+--------------------------------------------------------------------------------
+
+For login, registration, password reset, session management and where applicable
+2FA/passkeys we use, in addition to our Immoverwaltung backend, also
+C2C Cloud services (authentication/identity components).
+
+Processed in particular are email, name, authentication credentials
+and tokens. Legal basis: Art. 6(1)(b) and (f) GDPR.
+
+
+--------------------------------------------------------------------------------
+10. HOSTING, BACKEND AND STORAGE LOCATIONS
+--------------------------------------------------------------------------------
+
+• Application backend / API currently Vercel
+  connected infrastructure at Neon DB
+• Web dashboard / deep links: Firebase Hosting
+  (Google Ireland Ltd. / Google LLC)
+• Document storage (Drive): object storage via AWS S3 Superbase;
+  files are transmitted encrypted
+• Address autocomplete: Google Places / Maps Platform
+• Web analytics (web only): Google Firebase Analytics / Google Analytics
+  (see section 14)
+
+Where providers process data in third countries (in particular the USA),
+this only occurs where an adequate level of data protection is ensured
+(e.g. adequacy decision / EU-US Data Privacy Framework and/or
+standard contractual clauses) or consent has been given.
+
+
+--------------------------------------------------------------------------------
+11. RECIPIENTS AND CATEGORIES OF RECIPIENTS
+--------------------------------------------------------------------------------
+
+Personal data may — where necessary — be disclosed to:
+
+• BANKSapi Technology GmbH (account information service)
+• Stripe (payment processing of the App)
+• Hosting, cloud and infrastructure providers (backend, S3, Firebase)
+• Google (Places; Analytics on the web version)
+• Email/dispatch infrastructure when sending documents to recipient
+  addresses specified by the user
+• Authorities or courts where we are legally obliged to do so
+• professional advisers (lawyers, tax advisers) under
+  confidentiality, where necessary
+
+Disclosure for advertising purposes to third parties does not take place.
+
+
+--------------------------------------------------------------------------------
+12. RETENTION / ERASURE
+--------------------------------------------------------------------------------
+
+We store personal data only for as long as necessary for the stated
+purposes or as required by statutory retention periods.
+
+Guidance (please finalise internally and specify here):
+
+• User account: until deletion of the account; thereafter erasure or blocking,
+  unless retention obligations prevent this
+• Tenant/property/contract data: for the duration of use by the
+  landlord; after deletion by the user or account deletion, subject to
+  statutory periods (e.g. tax up to 10 years)
+• Bank connection and transaction data of rent monitoring: as long as the
+  connection is active and thereafter only for as long as required for evidence,
+  billing or legal defence purposes; upon disconnection
+  of the bank connection, account data that are no longer needed are deleted
+  or blocked
+• Documents in Drive: until deletion by the user / account deletion
+• Server logs: typically a short period of up to 90 days, unless
+  security incidents require longer retention
+• Stripe/invoice data: in accordance with commercial and tax retention periods
+
+Delete account:
+Account deletion can be requested in the App (function “Delete
+account” / corresponding API call). After successful deletion,
+access credentials are removed locally. Please note that complete
+erasure may be subject to statutory retention obligations or to the
+periods and processes of data stored at BANKSAPI /
+Stripe. For BANKSAPI access, additional withdrawal/erasure routes at
+BANKSAPI may exist.
+
+
+--------------------------------------------------------------------------------
+13. RIGHTS OF DATA SUBJECTS
+--------------------------------------------------------------------------------
+
+Under the GDPR you have in particular the following rights:
+
+• Access (Art. 15 GDPR)
+• Rectification (Art. 16 GDPR)
+• Erasure (Art. 17 GDPR)
+• Restriction of processing (Art. 18 GDPR)
+• Data portability (Art. 20 GDPR)
+• Objection to processing based on Art. 6(1)(e)
+  or (f) GDPR (Art. 21 GDPR) — for direct marketing at any time without stating
+  reasons
+• Withdrawal of consents given (Art. 7(3) GDPR) with effect
+  for the future
+• Complaint to a supervisory authority (Art. 77 GDPR), e.g. the authority
+  competent for your place of residence or for our registered office
+
+For North Rhine-Westphalia (registered office Mönchengladbach) the competent
+authority includes among others:
+  Landesbeauftragte für Datenschutz und Informationsfreiheit NRW (LDI NRW)
+  [Current contact details: https://www.ldi.nrw.de]
+
+To exercise your rights, an informal notice to the contact details
+stated in section 2 is sufficient.
+
+Where data in the BANKSAPI payment service process are concerned,
+rights may also be asserted against BANKSAPI
+(privacy contact according to BANKSAPI privacy policy, currently among others
+datenschutz@banksapi.de).
+
+
+--------------------------------------------------------------------------------
+14. COOKIES, TRACKING AND WEB VERSION
+--------------------------------------------------------------------------------
+
+The native mobile App does not set classic browser cookies.
+
+When using the web version / web dashboard, technically necessary
+storage (e.g. session/local storage for login and language) may occur.
+In addition, Firebase Analytics / Google Analytics may be used
+to evaluate use of the web interface statistically.
+
+Where not technically necessary, analytics tracking only takes place on the basis
+of consent (Art. 6(1)(a) GDPR) or — where legally
+permissible otherwise configured — according to the consent notices then displayed
+in each case.
+
+Details on Google:
+https://policies.google.com/privacy
+
+
+--------------------------------------------------------------------------------
+15. AUTOMATED DECISION-MAKING / PROFILING
+--------------------------------------------------------------------------------
+
+Exclusively automated decision-making with legal effect
+within the meaning of Art. 22 GDPR does not take place by us.
+
+Rent receipt monitoring matches transactions on a rule basis with
+expected rent payments and supports users in administration;
+binding legal decisions vis-à-vis tenants are not made by the App
+autonomously.
+
+
+--------------------------------------------------------------------------------
+16. DATA SECURITY
+--------------------------------------------------------------------------------
+
+We take appropriate technical and organisational measures
+(Art. 32 GDPR), including among others:
+
+• Transport encryption (TLS/HTTPS)
+• Access restriction through authentication / tokens
+• separate storage of sensitive access credentials at BANKSapi
+  (bank logins never reach us)
+• encrypted local storage of session tokens on the device
+• permission concept on the server side
+
+Despite all care, absolute security in transmission
+over the Internet cannot be guaranteed.
+
+
+--------------------------------------------------------------------------------
+17. CHILDREN / MINORS
+--------------------------------------------------------------------------------
+
+The App is aimed at adult users for professional or
+property management purposes. We do not knowingly collect data from children
+under 16 years of age.
+
+
+--------------------------------------------------------------------------------
+18. CHANGES TO THIS PRIVACY POLICY
+--------------------------------------------------------------------------------
+
+We may adapt this privacy policy if the App, the
+legal situation or services used change. The current version
+in each case is available in the App or at the provided location.
+Authoritative is the “as of” date stated above.
+
+
+--------------------------------------------------------------------------------
+19. CONTACT
+--------------------------------------------------------------------------------
+
+Please address privacy questions to:
+
+C2C Softwareentwicklung Günaydin - "C2C" / "C2C Tech" - Mehmet Günaydin
+Nobelstr. 3–5, 41189 Mönchengladbach
+Email: serhanma.ozgul@c2c-tech.com

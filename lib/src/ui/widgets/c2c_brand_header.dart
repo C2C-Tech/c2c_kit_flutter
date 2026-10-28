@@ -18,6 +18,7 @@ class C2cBrandHeader extends StatelessWidget {
     this.title,
     this.subtitle,
     this.compact = false,
+    this.showPunchLine = true,
   });
 
   final C2cApp app;
@@ -25,6 +26,9 @@ class C2cBrandHeader extends StatelessWidget {
   final String? title;
   final String? subtitle;
   final bool compact;
+
+  /// When false, hides [C2cApp.punchLine] under the app name (e.g. login).
+  final bool showPunchLine;
 
   @override
   Widget build(BuildContext context) {
@@ -124,7 +128,7 @@ class C2cBrandHeader extends StatelessWidget {
                     color: KitColors.textPrimary,
                   ),
                 ),
-                if (app.punchLine(locale).isNotEmpty) ...[
+                if (showPunchLine && app.punchLine(locale).isNotEmpty) ...[
                   const SizedBox(height: 2),
                   Text(
                     app.punchLine(locale),
@@ -144,6 +148,10 @@ class C2cBrandHeader extends StatelessWidget {
   }
 
   Widget _compact() {
+    final String? secondary = title ??
+        (showPunchLine && app.punchLine(locale).isNotEmpty
+            ? app.punchLine(locale)
+            : null);
     return Row(
       children: [
         const C2cLogo(size: 44),
@@ -162,10 +170,10 @@ class C2cBrandHeader extends StatelessWidget {
                     color: KitColors.textPrimary,
                   ),
                 ),
-                if (title != null || app.punchLine(locale).isNotEmpty) ...[
+                if (secondary != null) ...[
                   const SizedBox(height: 2),
                   Text(
-                    title ?? app.punchLine(locale),
+                    secondary,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(

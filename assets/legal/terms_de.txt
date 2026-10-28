@@ -1,0 +1,1001 @@
+
+================================================================================
+INHALTSÜBERSICHT
+================================================================================
+
+TEIL A – RAHMEN-AGB (C2C Cloud Portfolio)
+  § 1  Geltungsbereich und Dokumentaufbau
+  § 2  Vertragspartner
+  § 3  Begriffsbestimmungen
+  § 4  C2C Cloud und komplementäre Nutzung
+  § 5  Annahme der AGB; dienstspezifische Anlagen
+  § 6  Nutzerkonto, Authentifizierung, Mitwirkungspflichten
+  § 7  Allgemeine Preise, Zahlungungen, SEPA
+  § 8  Allgemeine Laufzeit, Kündigung, Sperrung
+  § 9  Nutzungsrechte, Inhalte Dritter, unzulässige Nutzung
+  § 10 Datenschutz
+  § 11 Verfügbarkeit, Wartung, höhere Gewalt
+  § 12 Haftung (Rahmen)
+  § 13 Änderungen der AGB
+  § 14 Schlussbestimmungen
+
+TEIL B – ANLAGEN (dienstspezifisch)
+  Anlage 1 – C2C Cloud
+  Anlage 2 – Immoverwaltung (ProMan)
+  Anlage 3 – Handwerker
+  Anlage 4 – Kontoinformationsdienst / BANKSapi (nur Immoverwaltung)
+  Anlage 5 – C2C Authenticator (2FA)
+
+
+================================================================================
+TEIL A – RAHMEN-AGB (C2C CLOUD PORTFOLIO)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+§ 1  Geltungsbereich und Dokumentaufbau
+--------------------------------------------------------------------------------
+
+(1) Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) gelten für die
+    Nutzung der von C2C bereitgestellten digitalen Dienste im Rahmen des
+    C2C Cloud Portfolios, insbesondere der C2C Cloud sowie der darauf
+    aufsetzenden bzw. damit verbundenen Anwendungen (nachfolgend gemeinsam
+    „Dienste“ oder einzeln „Dienst“ / „Anwendung“).
+
+(2) Dieses Dokument besteht aus:
+    a) diesen Rahmen-AGB (Teil A), und
+    b) den dienstspezifischen Anlagen (Teil B).
+
+(3) Die Rahmen-AGB gelten für alle Nutzer, die die C2C Cloud und/oder eine
+    Anwendung aus dem Portfolio nutzen. Die Anlagen gelten zusätzlich und
+    ausschließlich für den jeweiligen Dienst, den der Nutzer tatsächlich
+    nutzt bzw. gebucht hat.
+
+(4) Der Nutzer kann die vollständigen AGB einschließlich aller Anlagen
+    einsehen. Vertraglich gebunden ist er jedoch nur an
+    a) die Rahmen-AGB, und
+    b) die Anlage(n) derjenigen Dienste, die er nutzt oder neu freischaltet.
+
+    Beispiel: Nutzt der Nutzer ausschließlich die Immoverwaltung, gelten
+    Rahmen-AGB + Anlage 2 (+ ggf. Anlage 4 bei Nutzung des
+    Kontoinformationsdienstes) sowie – soweit die Cloud-Anmeldung genutzt
+    wird – Anlage 1. Die Handwerker-Anlage (Anlage 3) ist dann einsehbar,
+    begründet aber keinen Vertrag, solange der Handwerker-Dienst nicht
+    genutzt bzw. akzeptiert wird.
+
+(5) Bei Widersprüchen zwischen Rahmen-AGB und einer Anlage geht für den
+    jeweiligen Dienst die Anlage vor, soweit sie den Widerspruch ausdrücklich
+    oder nach ihrem Sinn regelt. Im Übrigen gelten die Rahmen-AGB ergänzend.
+
+(6) Verbraucher im Sinne dieser AGB ist jede natürliche Person, die ein
+    Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer
+    gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet
+    werden können. Unternehmer ist jede natürliche oder juristische Person
+    oder rechtsfähige Personengesellschaft, die bei Abschluss des
+    Rechtsgeschäfts in Ausübung ihrer gewerblichen oder selbständigen
+    beruflichen Tätigkeit handelt.
+
+
+--------------------------------------------------------------------------------
+§ 2  Vertragspartner
+--------------------------------------------------------------------------------
+
+Vertragspartner und Anbieter der Dienste ist:
+
+  C2C Softwareentwicklung Günaydin Einzelunternehmen - folgend auch bezeichnet als "C2C" oder "C2C Tech" - 
+  Inhaber: Mehmet Günaydin
+  Nobelstr. 3–5
+  41189 Mönchengladbach
+  Deutschland
+
+E-Mail:
+  serhanma.ozgul@c2c-tech.com
+
+
+--------------------------------------------------------------------------------
+§ 3  Begriffsbestimmungen
+--------------------------------------------------------------------------------
+
+Soweit der Zusammenhang nichts anderes ergibt, bedeuten:
+
+„C2C Cloud“           = zentrale Authentifizierungs-, Identitäts- und
+                        Portfolio-Schicht von C2C, über die Nutzer sich
+                        anmelden und komplementär auf Anwendungen zugreifen
+                        können.
+
+„Portfolio“           = die Gesamtheit der von C2C angebotenen Anwendungen
+                        und Cloud-Leistungen, die über diese AGB bzw. deren
+                        Anlagen geregelt werden.
+
+„Anwendung / App“     = eine konkrete Endnutzeranwendung im Portfolio
+                        (z. B. Immoverwaltung / ProMan, Handwerker,
+                        C2C Authenticator).
+
+„C2C Authenticator“   = optionale 2FA-App von C2C zur lokalen Speicherung
+                        von Authenticator-Keys/Secrets und zur Erzeugung
+                        zeitbasierter Einmalcodes (typischerweise 6-stellig,
+                        Wechsel ca. alle 30 Sekunden / TOTP).
+
+„Nutzer / User“       = natürliche oder juristische Person bzw. Freelancer,
+                        die/der einen Dienst nutzt (B2C oder B2B/B2X).
+
+„Dienstspezifische
+ Anlage“              = der jeweilige Anhang in Teil B für einen Dienst.
+
+„Zusatzdienst“        = optional zubuchbare oder aktivierbare Leistung
+                        innerhalb einer Anwendung (z. B. Dokumentenversand,
+                        Kontoinformationsdienst, Brief-/Schreibenservice).
+
+„BANKSapi“            = BANKSapi Technology GmbH, Pettenkoferstr. 35,
+                        80336 München, als regulierter Erbringer von
+                        Zahlungsdiensten (Kontoinformationsdienst und/oder
+                        Zahlungsauslösedienst) im Modell REG/Protect.
+
+
+--------------------------------------------------------------------------------
+§ 4  C2C Cloud und komplementäre Nutzung
+--------------------------------------------------------------------------------
+
+(1) Die C2C Cloud ermöglicht eine zentrale Nutzeridentität und die
+    komplementäre Nutzung mehrerer Anwendungen im Portfolio (Single Sign-On /
+    gemeinsames Konto, soweit technisch freigeschaltet).
+
+(2) Die Nutzung einer einzelnen Anwendung setzt nicht zwingend die Nutzung
+    aller anderen Anwendungen voraus. Jede Anwendung kann – nach Maßgabe der
+    jeweiligen Anlage – eigenständig oder ergänzend zur Cloud genutzt werden.
+
+(3) Technische und organisatorische Voraussetzungen (Endgerät, Internet,
+    Browser/OS-Kompatibilität) stellt der Nutzer selbst, auf eigene Kosten
+    und auf eigenes Risiko bereit. Die Bereitstellung der jeweiligen
+    Anwendung auf dem Endgerät ist Sache des Nutzers; C2C schuldet die
+    vertragsgemäße Bereitstellung der Online-Dienste.
+
+
+--------------------------------------------------------------------------------
+§ 5  Annahme der AGB; dienstspezifische Anlagen
+--------------------------------------------------------------------------------
+
+(1) Mit Registrierung, Login, Bestätigung in der App/Cloud oder sonstiger
+    ausdrücklicher Zustimmung erklärt der Nutzer die Annahme der
+    Rahmen-AGB sowie der Anlage(n) der von ihm genutzten Dienste.
+
+(2) Nimmt der Nutzer erstmals einen weiteren Dienst aus dem Portfolio in
+    Anspruch (z. B. Freischaltung der Handwerker-App zusätzlich zur
+    Immoverwaltung), muss er die für diesen Dienst geltende Anlage
+    gesondert akzeptieren, bevor die Nutzung freigeschaltet wird.
+    Bis zur Annahme kommt für diesen Dienst kein Nutzungsvertrag zustande.
+
+(3) C2C kann den Nutzer bei Login, Relogin, Versionswechsel der AGB oder
+    vor Freischaltung neuer Leistungen erneut zur Kenntnisnahme und
+    Bestätigung der (geänderten) AGB bzw. der betroffenen Anlage
+    auffordern. Ohne erforderliche Bestätigung kann der Zugang zum
+    betroffenen Dienst ganz oder teilweise eingeschränkt werden.
+
+(4) Ein Vertrag über kostenpflichtige Leistungen kommt – soweit in der
+    jeweiligen Anlage nicht anders geregelt – durch die aktive Handlung
+    des Nutzers in der Anwendung zustande (z. B. Hinzufügen eines
+    abrechnungspflichtigen Objekts, Buchung eines Zusatzdienstes,
+    verbindliche Auftragshandlung). Die Leistung kann sofort bereitgestellt
+    werden. Eine E-Mail-Bestätigung kann erfolgen, ist aber keine
+    Voraussetzung für die Wirksamkeit des Vertrages.
+
+
+--------------------------------------------------------------------------------
+§ 6  Nutzerkonto, Authentifizierung, Mitwirkungspflichten
+--------------------------------------------------------------------------------
+
+(1) Der Nutzer ist verpflichtet, bei Registrierung und Nutzung wahrheitsgemäße,
+    vollständige und aktuelle Angaben zu machen und Zugangsdaten geheim zu
+    halten. Die Weitergabe von Zugangsdaten an unbefugte Dritte ist untersagt.
+
+(2) Verdacht auf Missbrauch oder Kenntnis von unbefugtem Zugriff hat der
+    Nutzer unverzüglich an C2C zu melden. C2C darf bei Sicherheitsrisiken
+    Zugänge vorübergehend sperren.
+
+(3) Der Nutzer stellt sicher, dass er zur Eingabe und Verarbeitung von Daten
+    Dritter (z. B. Mieter, Auftraggeber, Handwerker) berechtigt ist und die
+    datenschutzrechtlichen Anforderungen einhält.
+
+(4) Soweit Zwei-Faktor-Authentifizierung, Passkeys oder biometrische
+    Gerätefreigaben angeboten werden, obliegt dem Nutzer deren ordnungsgemäße
+    Einrichtung und Sicherung auf dem Endgerät. Für die optionale Nutzung der
+    C2C Authenticator App gilt ergänzend Anlage 5.
+
+
+--------------------------------------------------------------------------------
+§ 7  Allgemeine Preise, Zahlungen, SEPA
+--------------------------------------------------------------------------------
+
+(1) Preise, Abrechnungsmodelle und etwaige Zusatzentgelte ergeben sich aus der
+    jeweiligen Anlage und/oder der in der Anwendung angezeigten Preisliste.
+    Soweit nicht anders angegeben, verstehen sich Preise zuzüglich der
+    jeweils geltenden gesetzlichen Mehrwertsteuer.
+
+(2) Der Nutzer kann die aktuell geltenden Preise sowie bereits in Anspruch
+    genommene kostenpflichtige Leistungen – soweit in der App vorgesehen –
+    jederzeit einsehen.
+
+(3) Soweit nicht anders vereinbart, erfolgt die Zahlung per SEPA-Lastschrift.
+    Die Kontobelastung erfolgt automatisiert. Akzeptiert werden Zahlungen von
+    Konten innerhalb der Europäischen Union (EU), soweit technisch und
+    rechtlich unterstützt. Zahlungsdienstleister (z. B. Stripe) können
+    eingebunden werden.
+
+(4) Bei Zahlungsverzug ist C2C nach vorheriger Androhung berechtigt, den
+    Zugang zu kostenpflichtigen Funktionen vorübergehend zu sperren und –
+    bei fortgesetztem Verzug – den betroffenen Vertrag außerordentlich zu
+    kündigen. Verzugszinsen und weitergehende Ansprüche bleiben vorbehalten.
+
+
+--------------------------------------------------------------------------------
+§ 8  Allgemeine Laufzeit, Kündigung, Sperrung
+--------------------------------------------------------------------------------
+
+(1) Laufzeit, Verlängerung und Kündigung richten sich nach der jeweiligen
+    Anlage bzw. dem jeweils gebuchten Tarif.
+
+(2) Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt
+    unberührt. Ein wichtiger Grund liegt insbesondere vor bei erheblichem
+    Verstoß gegen diese AGB, Missbrauch der Dienste, Sicherheitsgefährdung,
+    Zahlungsverzug nach § 7 Abs. 4 oder schweren datenschutz-/strafrechtlichen
+    Verstößen.
+
+(3) C2C darf den Zugang bei Missbrauchsverdacht oder Gefahr für die
+    Datensicherheit ganz oder teilweise vorübergehend sperren und wird den
+    Nutzer hierüber – soweit zumutbar und rechtlich zulässig – informieren.
+
+
+--------------------------------------------------------------------------------
+§ 9  Nutzungsrechte, Inhalte Dritter, unzulässige Nutzung
+--------------------------------------------------------------------------------
+
+(1) C2C räumt dem Nutzer ein einfaches, nicht übertragbares, nicht
+    unterlizenzierbares Recht ein, die Dienste während der Vertragslaufzeit
+    bestimmungsgemäß zu nutzen. Quellcode, Marken, Designs und
+    Dokumentation verbleiben bei C2C bzw. den jeweiligen Rechteinhabern.
+
+(2) Der Nutzer darf die Dienste nicht reverse engineeren, dekompilieren oder
+    in sonstiger Weise missbräuchlich nutzen, soweit nicht zwingendes Recht
+    etwas anderes vorsieht.
+
+(3) Für vom Nutzer eingestellte Inhalte (Texte, Bilder, Dokumente, Aufträge)
+    ist der Nutzer verantwortlich. C2C ist nicht verpflichtet, Inhalte vorab
+    zu prüfen, darf jedoch rechtswidrige Inhalte entfernen bzw. Zugänge
+    einschränken.
+
+(4) Unzulässig ist insbesondere die Nutzung der Dienste für rechtswidrige
+    Zwecke, zur Umgehung technischer Schutzmaßnahmen oder in Branchen/
+    Use-Cases, die in einer Anlage ausdrücklich ausgeschlossen sind.
+
+
+--------------------------------------------------------------------------------
+§ 10  Datenschutz
+--------------------------------------------------------------------------------
+
+(1) Informationen zur Verarbeitung personenbezogener Daten ergeben sich aus
+    der jeweils geltenden Datenschutzerklärung der betroffenen Anwendung bzw.
+    der C2C Cloud.
+
+(2) Soweit Dritte als eigenständige Verantwortliche eingebunden sind
+    (insbesondere BANKSapi für Zahlungsdienste), gelten ergänzend deren
+    Datenschutzbestimmungen und Nutzerbedingungen.
+
+
+--------------------------------------------------------------------------------
+§ 11  Verfügbarkeit, Wartung, höhere Gewalt
+--------------------------------------------------------------------------------
+
+(1) C2C bemüht sich um eine möglichst unterbrechungsfreie Verfügbarkeit der
+    Dienste, schuldet jedoch – soweit in einer Anlage nicht ausdrücklich
+    anders vereinbart – keine bestimmte Verfügbarkeitsquote.
+
+(2) Wartungsarbeiten, Updates und von C2C nicht zu vertretende Störungen
+    (einschließlich Ausfällen von Unterauftragnehmern, Netzen oder Banken)
+    können die Nutzung vorübergehend beeinträchtigen.
+
+(3) Für höhere Gewalt und behördliche Eingriffe, die C2C nicht zu vertreten
+    hat, ruhen die Leistungspflichten für die Dauer der Störung.
+
+
+--------------------------------------------------------------------------------
+§ 12  Haftung (Rahmen)
+--------------------------------------------------------------------------------
+
+(1) C2C haftet unbeschränkt für Vorsatz und grobe Fahrlässigkeit.
+
+(2) Bei leichter Fahrlässigkeit haftet C2C nur
+    a) bei Verletzung des Lebens, des Körpers oder der Gesundheit, sowie
+    b) bei Verletzung vertragswesentlicher Pflichten (Kardinalpflichten),
+       begrenzt auf den vertragstypischen, vorhersehbaren Schaden.
+
+(3) Im Übrigen ist die Haftung – soweit gesetzlich zulässig – ausgeschlossen.
+    Dies gilt insbesondere für mittelbare Schäden, entgangenen Gewinn und
+    Betriebsunterbrechung, soweit nicht Abs. 1 oder Abs. 2 eingreifen.
+
+(4) Zwingende gesetzliche Haftung (z. B. Produkthaftung) bleibt unberührt.
+
+(5) Dienstspezifische Haftungsregelungen (z. B. zu Bankdaten, Marktplatz-
+    vermittlung oder Handwerkerleistungen) in den Anlagen gehen für den
+    jeweiligen Anwendungsbereich vor bzw. ergänzen diese Regelung.
+
+
+--------------------------------------------------------------------------------
+§ 13  Änderungen der AGB
+--------------------------------------------------------------------------------
+
+(1) C2C kann diese AGB (einschließlich Anlagen) ändern, soweit dies wegen
+    rechtlicher, technischer oder geschäftlicher Weiterentwicklung erforderlich
+    ist und den Nutzer nicht unangemessen benachteiligt.
+
+(2) Über wesentliche Änderungen wird der Nutzer in geeigneter Weise informiert
+    (z. B. In-App-Hinweis, Login-Prompt, E-Mail). Die weitere Nutzung nach
+    Wirksamwerden kann von einer erneuten Zustimmung abhängig gemacht werden
+    (§ 5 Abs. 3).
+
+
+--------------------------------------------------------------------------------
+§ 14  Schlussbestimmungen
+--------------------------------------------------------------------------------
+
+(1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des
+    UN-Kaufrechts. Gegenüber Verbrauchern gelten zwingende Verbraucherschutz-
+    vorschriften des Aufenthaltsstaates unberührt, soweit anwendbar.
+
+(2) Ist der Nutzer Kaufmann, juristische Person des öffentlichen Rechts oder
+    öffentlich-rechtliches Sondervermögen, ist Gerichtsstand für alle
+    Streitigkeiten aus dem Vertragsverhältnis Mönchengladbach, soweit
+    gesetzlich zulässig.
+
+(3) Sollten einzelne Bestimmungen unwirksam sein oder werden, bleibt die
+    Wirksamkeit der übrigen Bestimmungen unberührt.
+
+(4) Die EU-Kommission stellt eine Plattform zur Online-Streitbeilegung bereit:
+    https://ec.europa.eu/consumers/odr/
+    C2C ist nicht verpflichtet und grundsätzlich nicht bereit, an
+    Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
+    teilzunehmen, soweit keine gesetzliche Pflicht besteht.
+
+
+================================================================================
+TEIL B – ANLAGEN (DIENSTSPEZIFISCH)
+================================================================================
+
+
+################################################################################
+ANLAGE 1 – C2C CLOUD
+################################################################################
+
+A1.1  Geltung
+
+Diese Anlage 1 gilt ergänzend zu den Rahmen-AGB, sobald der Nutzer die
+C2C Cloud nutzt (Registrierung, Login, Identitätsverwaltung, Freischaltung
+oder Wechsel zwischen Portfolio-Anwendungen über die Cloud).
+
+
+A1.2  Vertragsgegenstand
+
+Gegenstand ist die Bereitstellung der C2C Cloud als digitale Infrastruktur-
+und Identitätsleistung, insbesondere:
+
+• zentrale Authentifizierung und Sitzungsverwaltung
+• Verwaltung von Nutzerprofil- und Kontodaten im Cloud-Kontext
+• Ermöglichung der komplementären Nutzung mehrerer C2C-Anwendungen
+  mit derselben Identität (soweit freigeschaltet)
+• technische Schnittstellen / SDKs zur Anbindung der Anwendungen
+• ggf. Sicherheitfunktionen (z. B. 2FA, Passkeys)
+• Anbindung an die C2C Authenticator App zur Erzeugung von
+  Einmalcodes (siehe Anlage 5), soweit vom Nutzer eingerichtet
+
+Die fachliche Leistung der einzelnen Anwendungen (Immoverwaltung,
+Handwerker, C2C Authenticator usw.) ist nicht Gegenstand dieser
+Anlage 1, sondern der jeweiligen App-Anlage.
+
+
+A1.3  Vertragsschluss
+
+Der Cloud-Nutzungsvertrag kommt durch Registrierung bzw. erstmalige
+Anmeldung und die damit verbundene Annahme der Rahmen-AGB sowie dieser
+Anlage 1 zustande. Die Nutzung einzelner Apps setzt zusätzlich die Annahme
+der jeweiligen App-Anlage voraus (§ 5 Rahmen-AGB).
+
+
+A1.4  Preise
+
+Die Basisnutzung der C2C Cloud zum Login und zur Identitätsverwaltung kann
+unentgeltlich oder im Rahmen der App-Tarife abgegolten sein. Etwaige
+gesonderte Cloud-Tarife, Kontingente oder Enterprise-Leistungen werden
+gesondert ausgewiesen. Abrechnung kostenpflichtiger App-Leistungen erfolgt
+nach der jeweiligen App-Anlage.
+
+
+A1.5  Komplementäre Nutzung / Trennung der Verträge
+
+(1) Die Cloud schafft die technische Möglichkeit, mehrere Dienste zu nutzen;
+    sie begründet nicht automatisch einen Vertrag über alle Portfolio-Apps.
+
+(2) Jede App bleibt ein eigenständiges Leistungsangebot mit eigener Anlage,
+    eigener Leistungsbeschreibung und – soweit einschlägig – eigener
+    Abrechnung.
+
+(3) Die Kündigung oder Beendigung einer App lässt die Cloud-Nutzung und
+    andere Apps unberührt, soweit nicht das gesamte Nutzerkonto gelöscht
+    wird. Die Löschung des Cloud-/Nutzerkontos kann den Zugang zu allen
+    verbundenen Apps beenden.
+
+
+A1.6  Verfügbarkeit und Daten
+
+(1) C2C bemüht sich um stabile Authentifizierung und Session-Verwaltung.
+    Temporäre Ausfälle können den Login in abhängige Apps beeinträchtigen.
+
+(2) Der Nutzer ist für die Sicherung seiner Zugangswege (E-Mail-Zugang,
+    2FA-Geräte) verantwortlich.
+
+(3) Nach Kontolöschung werden Cloud-Zugangsdaten und zugehörige
+    Identitätsdaten nach Maßgabe der Datenschutzerklärung gelöscht oder
+    gesperrt, soweit keine gesetzlichen Aufbewahrungspflichten bestehen.
+
+
+A1.7  Haftung (Cloud)
+
+Ergänzend zu § 12 Rahmen-AGB: C2C haftet nicht für Schäden, die allein
+dadurch entstehen, dass der Nutzer Zugangsdaten unzureichend schützt oder
+Dritten Zugriff auf sein Endgerät / seine 2FA-Mittel gewährt, es sei denn,
+C2C hat dies zu vertreten.
+
+
+################################################################################
+ANLAGE 2 – IMMOBILIENVERWALTUNG (ProMan / Immoverwaltung)
+################################################################################
+
+A2.1  Geltung
+
+Diese Anlage 2 gilt ergänzend zu den Rahmen-AGB für die Nutzung der
+Anwendung Immoverwaltung (auch „ProMan“). Nutzt der Nutzer zusätzlich den
+Kontoinformationsdienst, gilt ergänzend Anlage 4.
+
+
+A2.2  Vertragsgegenstand
+
+Gegenstand des Vertrages ist die Bereitstellung von digitalen
+Dienstleistungen innerhalb der Immoverwaltung-App, insbesondere die
+Verwaltung von Immobilienobjekten sowie zubuchbare Zusatzdienste
+(z. B. Dokumentenerstellung/-versand, Drive, OCR/Scan-Funktionen,
+Abrechnungshilfen, Mieteingangsüberwachung über Kontoinformationen).
+
+
+A2.3  Vertragsschluss
+
+(1) Ein Vertrag kommt unmittelbar durch die aktive Handlung des Nutzers in
+    der App zustande. Dies geschieht durch das Hinzufügen einer Immobilie
+    (Abonnement-Beginn) oder die aktive Inanspruchnahme/Buchung einer
+    Zusatzdienstleistung.
+
+(2) Automatisierung: Mit der Durchführung der Aktion (z. B. Erstellen eines
+    Objekts) erklärt der Nutzer verbindlich die Annahme des Vertrages. Die
+    Leistung wird sofort bereitgestellt.
+
+(3) Bestätigung: Eine Bestätigung des Kaufs kann per E-Mail erfolgen, ist
+    jedoch keine Voraussetzung für die Wirksamkeit des Vertrages.
+
+
+A2.4  Preise und Mehrwertsteuer
+
+(1) Preisstruktur: Die Preise für das Hinzufügen einer Immobilie
+    (monatlicher Abo-Preis) sowie für Zusatzdienstleistungen verstehen sich
+    zuzüglich der jeweils geltenden gesetzlichen Mehrwertsteuer.
+
+(2) Preiseinsicht: Der Nutzer hat jederzeit die Möglichkeit, die aktuell
+    geltenden Preise sowie die bereits in Anspruch genommenen
+    kostenpflichtigen Dienstleistungen innerhalb der App einzusehen.
+
+(3) Abrechnung: Zusatzdienstleistungen werden zusätzlich zum monatlichen
+    Grundpreis der Immobilien-Abonnements abgerechnet (falls nicht durch Zusatzleistungen durch spezifischen monatlichen Abo-Preis abgewickelt wurden).
+
+
+A2.5  Zahlung
+
+Wir bieten die Zahlung per SEPA-Lastschrift an. Die Kontobelastung erfolgt
+automatisiert. Wir akzeptieren Zahlungen von Konten innerhalb der
+Europäischen Union (EU). Die technische Abwicklung kann über Stripe oder
+vergleichbare Zahlungsdienstleister erfolgen.
+
+
+A2.6  Widerrufsbelehrung
+
+Widerrufsrecht für Immobilien-Abonnements
+
+(1) Grundsätzlich ist der Widerruf eines individuellen Immobilien-
+    Abonnements jederzeit bis zum nächsten regulären Abrechnungsmonat
+    möglich.
+
+(2) Ein Widerruf innerhalb dieser Frist ist unter folgenden Voraussetzungen
+    möglich:
+    • Doppelbelegung: Wenn ein Objekt versehentlich mehrfach angelegt wurde.
+    • Systemfehler: Bei technischen Fehlern unsererseits.
+    • Nachweisbare Fehler: Wenn Sie nachweisen können, dass die Erstellung
+      des Objekts auf einem unbeabsichtigten Fehler beruht (z. B. fehlerhafte
+      Datenübermittlung).
+
+Ausschluss des Widerrufsrechts für genutzte Dienstleistungen
+
+(3) Bei allen kostenpflichtigen Dienstleistungen besteht kein
+    Widerrufsrecht. Mit der Inanspruchnahme dieser Dienste stimmen Sie
+    ausdrücklich zu, dass wir mit der Ausführung der Dienstleistung
+    unmittelbar beginnen und Sie Ihr Widerrufsrecht mit der vollständigen
+    Erbringung oder Bereitstellung der Leistung verlieren.
+
+
+A2.7  Laufzeit und Kündigung
+
+(1) Laufzeit: i. Jedes hinzugefügte Immobilienobjekt begründet ein
+    eigenständiges Abonnement mit monatlicher Laufzeit. ii. Bei spezifischem monatlichem Abo-Plan ist die im jeweiligen seperaten Abonnement-Vertrag aufgelistete Laufzeit zu übernehmen. 
+
+(2) Verlängerung: i. Das Abonnement verlängert sich automatisch um jeweils
+    einen weiteren Monat, sofern es nicht gekündigt wird. ii. Bei spezifischem monatlichem Abo-Plan so wie unter Ziffer 1.ii geregelt im seperaten Abonnement-Vertrag.
+
+(3) Kündigung: i. Die Kündigung (Löschung/Deaktivierung der Immobilie) ist
+    jederzeit zum Ende des laufenden Abrechnungsmonats direkt in der App
+    möglich. ii. Bei spezifischem monatlichem Abo-Plan so wie unter Ziffer 1.ii und 2.ii geregelt im seperaten Abonnement-Vertrag.
+
+
+
+A2.8  Pflichten des Nutzers (Immoverwaltung)
+
+(1) Der Nutzer stellt sicher, dass Mieter- und Objektdaten korrekt gepflegt
+    werden und er zur Verarbeitung dieser Daten berechtigt ist.
+
+(2) Auszüge, Bescheinigungen, Abrechnungen und sonstige über die App
+    erzeugte Dokumente sind vom Nutzer auf Richtigkeit zu prüfen, bevor sie
+    an Dritte weitergegeben werden.
+
+(3) Die App ersetzt keine individuelle Rechts-, Steuer- oder
+    Finanzberatung.
+
+
+A2.9  Haftung (Immoverwaltung)
+
+(1) Es gilt die Haftungsregelung aus § 12 der Rahmen-AGB.
+
+(2) Konkretisierung: Wir haften unbeschränkt für Vorsatz und grobe
+    Fahrlässigkeit. Bei leichter Fahrlässigkeit haften wir nur bei Verletzung
+    des Lebens, des Körpers oder der Gesundheit sowie bei der Verletzung
+    vertragswesentlicher Pflichten (Kardinalpflichten), begrenzt auf den
+    vertragstypischen, vorhersehbaren Schaden.
+
+(3) Für Inhalte, die der Nutzer selbst eingibt oder aus Drittsystemen
+    übernimmt, sowie für die inhaltliche Richtigkeit von Mietverhältnissen,
+    Abrechnungen und Schreiben trägt der Nutzer die Verantwortung, soweit
+    C2C den Fehler nicht zu vertreten hat.
+
+(4) Zur Haftung im Zusammenhang mit Kontoinformationen siehe Anlage 4.
+
+
+A2.10  Zusatzdienste (Auswahl)
+
+Je nach Freischaltung können insbesondere folgende Zusatzfunktionen
+Gegenstand der Leistung sein:
+
+• Dokumentenerstellung und -versand an Mieter
+• Dateiablage (Drive) und Upload
+• OCR-/Scan-Funktionen
+• Statistiken und Auswertungen innerhalb der App
+• Mieteingangsüberwachung über Kontoinformationsdienst (Anlage 4)
+
+Für Zusatzdienste gelten die in der App angezeigten Preise und ggf.
+besondere Nutzungsbedingungen bei Buchung.
+
+
+################################################################################
+ANLAGE 3 – HANDWERKER
+################################################################################
+
+A3.1  Geltung
+
+Diese Anlage 3 gilt ergänzend zu den Rahmen-AGB für die Nutzung der
+Anwendung „Handwerker“ (Wartungs-/Instandhaltungs-Marktplatz von C2C).
+
+
+A3.2  Vertragsgegenstand / Rolle von C2C
+
+(1) Die Handwerker-App ist eine digitale Plattform zur Vermittlung und
+    Organisation von Instandhaltungs-, Wartungs- und Handwerksaufträgen
+    zwischen
+    • Auftraggebern (insbesondere Vermieter / Immobilienverwalter) und
+    • Dienstleistern (Handwerker / Service Provider, z. B. Sanitär,
+      Elektriker, Hausmeister und weitere Gewerke).
+
+(2) C2C stellt die technische Plattform bereit (Einstellen von Aufträgen,
+    Angebote/Gebote, Meilensteine, Medien-Uploads, Statusverwaltung,
+    Bewertungen, optionale Dokumenten-/Schreibenservices).
+
+(3) C2C wird nicht selbst Vertragspartner des Werk-/Dienstvertrags zwischen
+    Auftraggeber und Handwerker, soweit nicht ausdrücklich etwas anderes
+    vereinbart ist. Der Vertrag über die handwerkliche Leistung kommt
+    ausschließlich zwischen Auftraggeber und Handwerker zustande.
+
+
+A3.3  Nutzerrollen
+
+• Vermieter / Auftraggeber: erstellt Aufträge, prüft Angebote, nimmt an,
+  bestätigt Fortschritt
+• Manager / Verwalter: handelt – soweit freigeschaltet – im Namen bzw. für
+  zugeordnete Vermieter
+• Handwerker / Worker: sieht passende Aufträge, gibt Gebote ab, führt
+  angenommene Aufträge aus und dokumentiert Meilensteine
+
+
+A3.4  Vertragsschluss mit C2C (Plattform)
+
+(1) Der Nutzungsvertrag über die Handwerker-Plattform kommt durch
+    Registrierung/Login und Annahme dieser Anlage 3 sowie – soweit
+    einschlägig – durch Freischaltung kostenpflichtiger Funktionen zustande.
+
+(2) Das Einstellen eines Auftrags, die Abgabe eines Gebots oder die Annahme
+    eines Gebots begründet zugleich die entsprechenden vertraglichen
+    Beziehungen zwischen den beteiligten Nutzern (Auftraggeber ↔ Handwerker).
+
+
+A3.5  Aufträge, Gebote, Durchführung
+
+(1) Auftraggeber beschreiben den Auftrag wahrheitsgemäß (Gewerk, Ort/
+    Einsatzgebiet, Problembeschreibung, Medien).
+
+(2) Handwerker geben verbindliche Gebote nur ab, wenn sie zur Ausführung
+    fachlich und rechtlich in der Lage sind (Qualifikation, Versicherungen,
+    erforderliche Zulassungen).
+
+(3) Nach Annahme eines Gebots sind die Parteien verpflichtet, den Auftrag
+    vertragsgemäß abzuwickeln. Meilensteine, Medien und Statusangaben in der
+    App dienen der Dokumentation; sie ersetzen keine gesetzlich
+    vorgeschriebenen Formvorgaben, soweit solche bestehen.
+
+(4) Bewertungen müssen sachlich und wahrheitsgemäß sein. Manipulative oder
+    rechtswidrige Bewertungen können entfernt werden.
+
+
+A3.6  Keine Treuhand / keine Auszahlung der Werklohnzahlung durch C2C
+
+(1) Die App dient nicht als Zahlungsdienst für die Weiterleitung des
+    Werklohns vom Auftraggeber an den Handwerker. Zahlungen zwischen den
+    Parteien erfolgen außerhalb der Plattform in eigener Verantwortung,
+    soweit C2C nicht ausdrücklich einen Zahlungsabwicklungsdienst anbietet
+    und freischaltet.
+
+(2) C2C übernimmt keine Garantie für die Zahlungsfähigkeit der Parteien und
+    keine Inkassoverpflichtung.
+
+
+A3.7  Preise und Plattformentgelte
+
+(1) Vergütung der Handwerkerleistung: wird zwischen Auftraggeber und
+    Handwerker vereinbart.
+
+(2) Plattform-/Zusatzentgelte von C2C: ergeben sich aus der App-Anzeige
+    (z. B. optionale Schreiben / Dokumentenservices zu dem in der App
+    ausgewiesenen Preis, derzeit typischerweise 2 € je Schreiben zuzüglich
+    MwSt., soweit ausgewiesen).
+
+(3) Soweit für Auftraggeber eine SEPA-Mandatseinrichtung verlangt wird,
+    dient dies der Abrechnung von Plattformentgelten / Zusatzdiensten.
+    Ob und wann Belastungen erfolgen, richtet sich nach der in der App
+    angezeigten Abrechnungslogik.
+
+
+A3.8  Zahlung an C2C
+
+Soweit Plattformentgelte anfallen, gelten § 7 Rahmen-AGB (SEPA / Stripe)
+entsprechend.
+
+
+A3.9  Laufzeit und Kündigung
+
+(1) Der Plattformnutzungsvertrag läuft auf unbestimmte Zeit und kann vom
+    Nutzer durch Kontolöschung bzw. Einstellung der Nutzung beendet werden,
+    soweit keine offenen Plattformforderungen bestehen.
+
+(2) Offene Aufträge zwischen Nutzern bleiben von der Beendigung des
+    Plattformvertrags unberührt; die Parteien haben diese selbst
+    abzuwickeln. C2C kann den technischen Zugang zu laufenden Aufträgen
+    nach Kontolöschung einschränken.
+
+
+A3.10  Pflichten und Freistellung
+
+(1) Handwerker gewährleisten, dass sie zur Ausübung ihres Gewerbes
+    berechtigt sind und erforderliche Versicherungen unterhalten.
+
+(2) Auftraggeber gewährleisten, dass sie zur Vergabe des Auftrags berechtigt
+    sind (Eigentum / Verwaltungsmacht) und Zugangsrechte zur Immobilie
+    klären.
+
+(3) Nutzer stellen C2C von Ansprüchen Dritter frei, die aus rechtswidrigen
+    Inhalten, unzutreffenden Angaben oder der mangelhaften Ausführung der
+    Handwerkerleistung entstehen, soweit C2C den Verstoß nicht zu vertreten
+    hat.
+
+
+A3.11  Haftung (Handwerker-App)
+
+(1) Es gilt § 12 Rahmen-AGB.
+
+(2) C2C haftet nicht für die Qualität, Termintreue, Fachkundigkeit oder
+    Rechtmäßigkeit der von Handwerkern erbrachten Leistungen und nicht für
+    Schäden, die aus dem Vertragsverhältnis zwischen Auftraggeber und
+    Handwerker entstehen, soweit C2C nicht vorsätzlich oder grob fahrlässig
+    eine eigene Pflicht verletzt hat.
+
+(3) C2C haftet nicht für die Richtigkeit von Nutzerangaben, Bewertungen oder
+    hochgeladenen Medien.
+
+
+A3.12  Widerruf / Verbraucher
+
+Soweit Verbraucher Plattform-Zusatzdienste buchen, gilt: Mit Beginn der
+Ausführung nach ausdrücklicher Zustimmung und Kenntnis vom Verlust des
+Widerrufsrechts bei vollständiger Leistungserbringung kann das
+Widerrufsrecht erlöschen. Details werden bei der Buchung angezeigt.
+
+
+
+################################################################################
+ANLAGE 4 – KONTOINFORMATIONSDIENST / BANKSAPI
+(Zusatzdienst zur Immoverwaltung)
+################################################################################
+
+A4.1  Geltung und Zweck
+
+(1) Diese Anlage 4 gilt nur, wenn der Nutzer innerhalb der Immoverwaltung
+    den Kontoinformationsdienst (KID) zur Mieteingangsüberwachung nutzt bzw.
+    eine Bankverbindung über den BANKSAPI-Flow anbindet.
+
+(2) Zweck ist der Abruf von Kontoinformationen (insbesondere Kontostammdaten,
+    Salden und Umsätze) zur Zuordnung von Zahlungseingängen zu erwarteten
+    Mietzahlungen und zur Darstellung in der Immoverwaltung.
+
+
+A4.2  Einbindung von BANKSapi / REG/Protect
+
+(1) Der Kontoinformationsdienst wird technisch und regulatorisch durch
+    BANKSapi Technology GmbH, Pettenkoferstr. 35, 80336 München, erbracht
+    (BaFin-beaufsichtigter Zahlungsdienstleister).
+
+(2) Zum Einsatz kommt das Modell „REG/Protect“ bzw.
+    „PSD2-License-as-a-Service“. Eine eigene ZAG-Lizenz von C2C ist hierfür
+    nicht erforderlich. Prozesse und Ausführung der Zahlungsdienste im
+    regulierten Bereich werden von BANKSapi bestimmt.
+
+(3) C2C und die Immoverwaltung erhalten zu keinem Zeitpunkt Zugriff auf die
+    Merkmale der Kundenauthentifizierung (Bank-Zugangsdaten) des Nutzers.
+    Diese werden ausschließlich in Systemen/Internetseiten von BANKSapi bzw.
+    der Bank eingegeben und dort verarbeitet.
+
+
+A4.3  Verantwortungsteilung
+
+(1) Inhaltliche, operative und rechtliche Verantwortung für den
+    Zahlungsdienst (KID), die BANKSAPI-API und die dafür erforderliche
+    Datenverarbeitung bis zum Datenübergabepunkt liegt bei BANKSapi.
+
+(2) Ab Übergabe der abgerufenen Kontodaten an die Immoverwaltung ist C2C für
+    die Weiterverarbeitung in der App verantwortlich (Speicherung, Anzeige,
+    Mietabgleich).
+
+(3) Die Verantwortung für den Betrieb der Immoverwaltung-Anwendung selbst
+    liegt bei C2C.
+
+
+A4.4  Einwilligungen und Nutzerbedingungen von BANKSapi
+
+(1) Im BANKSAPI-/REG/Protect-Flow holt BANKSapi die rechtlich erforderlichen
+    Einwilligungen ein (insbesondere nach § 59 Abs. 2 ZAG), einschließlich
+    der Einwilligung zur verschlüsselten Übermittlung von Kontoinformationen
+    an C2C.
+
+(2) Gegenüber dem Nutzer gelten ergänzend die von BANKSapi einbezogenen
+    User-AGB und Datenschutzbestimmungen von BANKSapi.
+
+(3) Mit Aktivierung der Bankanbindung in der Immoverwaltung stimmt der Nutzer
+    zusätzlich zu, dass C2C die übergebenen Kontoinformationen zum Zweck der
+    Mieteingangsüberwachung und der damit verbundenen App-Funktionen
+    verarbeitet.
+
+
+A4.5  SCA / Aktualisierung
+
+BANKSapi führt die regulatorisch erforderliche starke Kundenauthentifizierung
+(SCA) in den vorgeschriebenen Abständen durch. Der Nutzer wirkt daran mit.
+Ohne erfolgreiche Authentifizierung / Aktualisierung kann der Abruf von
+Kontodaten unterbleiben oder die Verbindung unterbrochen werden.
+
+
+A4.6  Keine Beratung; keine Garantie für Bankdaten
+
+(1) Kontoinformationen stammen von den kontoführenden Banken. Weder BANKSapi
+    noch C2C garantieren Vollständigkeit, Aktualität oder Fehlerfreiheit der
+    von Dritten gelieferten Daten.
+
+(2) Die Mieteingangsüberwachung ist ein Hilfsmittel. Sie ersetzt nicht die
+    eigene Prüfung der Zahlungseingänge durch den Nutzer.
+
+(3) C2C erteilt keine Anlage- oder Finanzberatung; Konto- und Umsatzdaten
+    stellen keine Empfehlung dar.
+
+
+A4.7  Mitwirkung und untersagte Nutzung
+
+(1) Der Nutzer darf nicht versuchen, Bank-Zugangsdaten auszuspähen, den
+    BANKSAPI-Prozess zu umgehen oder Zahlungsdienste missbräuchlich zu
+    nutzen.
+
+(2) Die Nutzung des KID ist auf den bestimmungsgemäßen Zweck der
+    Immoverwaltung (Mieteingangsüberwachung / Kontoübersicht im App-Kontext)
+    beschränkt.
+
+
+A4.8  Widerruf / Beendigung der Bankanbindung
+
+(1) Der Nutzer kann die Bankverbindung in der App trennen/löschen und damit
+    die Weiterverarbeitung neuer Abrufe für die Zukunft beenden.
+
+(2) Ein Widerruf der Einwilligung gegenüber BANKSapi richtet sich nach den
+    dortigen Prozessen und Bestimmungen.
+
+(3) Bereits rechtmäßig verarbeitete Daten können nach Maßgabe der
+    Datenschutzerklärung und gesetzlicher Aufbewahrungspflichten gespeichert
+    bleiben.
+
+
+A4.9  Haftung (Kontoinformationsdienst)
+
+(1) Für den Zahlungsdienst bis zum Datenübergabepunkt gelten die
+    Verantwortlichkeiten und Haftungsregeln im Verhältnis zu BANKSapi nach
+    Maßgabe der BANKSAPI-Bedingungen.
+
+(2) C2C haftet für die Weiterverarbeitung in der Immoverwaltung nach § 12
+    Rahmen-AGB / A2.9. C2C haftet insbesondere nicht für Schäden aufgrund
+    unrichtiger oder unvollständiger Bankdaten Dritter, soweit C2C den Fehler
+    nicht zu vertreten hat.
+
+(3) Bei leichter Fahrlässigkeit bleibt es bei der Begrenzung auf
+    vertragstypische, vorhersehbare Schäden im Rahmen der Kardinalpflichten.
+
+
+A4.10  Zahlungsauslösedienst (ZAD)
+
+Ein Zahlungsauslösedienst ist derzeit nicht Gegenstand dieser Anlage, soweit
+er nicht gesondert in der App freigeschaltet und vom Nutzer akzeptiert wird.
+Bei Freischaltung werden diese AGB um entsprechende Regelungen ergänzt.
+
+
+################################################################################
+ANLAGE 5 – C2C AUTHENTICATOR (2FA)
+################################################################################
+
+A5.1  Geltung
+
+Diese Anlage 5 gilt ergänzend zu den Rahmen-AGB, sobald der Nutzer die
+Anwendung „C2C Authenticator“ installiert, einrichtet oder zur
+Zwei-Faktor-Authentifizierung für C2C-Dienste nutzt.
+
+
+A5.2  Vertragsgegenstand
+
+(1) Die C2C Authenticator App ist eine Zwei-Faktor-Authenticator-Anwendung.
+    Sie dient dazu, Authenticator-Keys / Secrets (z. B. per QR-Code oder
+    manueller Eingabe) lokal zu hinterlegen und daraus zeitbasierte
+    Einmalpasswörter (OTP) zu erzeugen.
+
+(2) Typische Funktionsweise:
+    • Speicherung eines geheimen Keys/Secrets auf dem Gerät des Nutzers
+    • Anzeige eines 6-stelligen Codes
+    • automatischer Wechsel des Codes in kurzen Intervallen
+      (typischerweise alle 30 Sekunden; TOTP-Verfahren)
+
+(3) Die App ersetzt kein Passwort und ist kein Passwort-Manager für
+    beliebige Zugangsdaten. Sie dient der zweiten Authentifizierungsstufe
+    für freigeschaltete C2C-Dienste (und ggf. andere vom Nutzer selbst
+    hinzugefügte TOTP-Konten, soweit die App dies technisch erlaubt).
+
+
+A5.3  Vertragsschluss
+
+Der Nutzungsvertrag über die C2C Authenticator App kommt durch Installation
+bzw. erstmalige Nutzung und die damit verbundene Annahme dieser Anlage 5
+(sowie der Rahmen-AGB) zustande. Die Kopplung an ein C2C-Konto / eine
+Portfolio-App kann zusätzliche Bestätigungen in der jeweiligen App erfordern.
+
+
+A5.4  Preise
+
+Die C2C Authenticator App wird – soweit nicht anders in der App ausgewiesen –
+unentgeltlich bereitgestellt. Etwaige künftige kostenpflichtige Zusatzfunktionen
+werden gesondert angezeigt und bedürfen der Zustimmung des Nutzers.
+
+
+A5.5  Lokale Speicherung und Verantwortung des Nutzers
+
+(1) Keys/Secrets und erzeugte Codes werden bestimmungsgemäß auf dem
+    Endgerät des Nutzers verarbeitet. C2C hat keinen laufenden Zugriff auf
+    die lokal gespeicherten Authenticator-Secrets des Nutzers, soweit nicht
+    der Nutzer selbst eine Synchronisations- oder Backup-Funktion nutzt, die
+    ausdrücklich angeboten und akzeptiert wird.
+
+(2) Der Nutzer ist allein verantwortlich für:
+    • die Sicherung seines Geräts (Sperrcode, Biometrie, OS-Updates)
+    • Backup / Wiederherstellung seiner Authenticator-Einträge
+      (soweit von der App unterstützt bzw. selbst vorgenommen)
+    • den Schutz vor Verlust, Diebstahl oder unbefugter Nutzung des Geräts
+    • die sichere Aufbewahrung etwaiger Wiederherstellungscodes der
+      jeweiligen Dienste
+
+(3) Gerätverlust oder Löschung der App ohne Backup kann dazu führen, dass
+    der Nutzer sich nicht mehr per 2FA anmelden kann. Die Wiederherstellung
+    des Zugangs zu den jeweiligen C2C-Diensten erfolgt dann über die dort
+    vorgesehenen Account-Wiederherstellungswege (z. B. Support / Reset),
+    nicht über eine Rekonstruktion der lokalen Secrets durch C2C.
+
+
+A5.6  Mitwirkung und Sicherheit
+
+(1) Der Nutzer darf Authenticator-Secrets und Einmalcodes nicht an unbefugte
+    Dritte weitergeben und keine Screenshots / Exporte ungesichert teilen.
+
+(2) Bei Verdacht auf Kompromittierung des Geräts oder der Secrets soll der
+    Nutzer unverzüglich die 2FA-Einstellungen der betroffenen Dienste
+    zurücksetzen bzw. Support kontaktieren.
+
+(3) Die Uhrzeit des Geräts sollte korrekt (idealerweise automatisch) gesetzt
+    sein, da zeitbasierte Codes sonst ungültig sein können.
+
+
+A5.7  Keine Garantie für Drittanbieter-Konten
+
+Soweit der Nutzer die Authenticator App auch für Nicht-C2C-Dienste nutzt,
+geschieht dies in eigener Verantwortung. C2C schuldet keine Kompatibilität
+mit sämtlichen Drittanbieter-Systemen und haftet nicht für deren
+Authentifizierungsentscheidungen.
+
+
+A5.8  Laufzeit und Beendigung
+
+(1) Die Nutzung läuft auf unbestimmte Zeit und endet mit Deinstallation der
+    App bzw. Löschung der Einträge durch den Nutzer.
+
+(2) Die Beendigung der Authenticator-Nutzung lässt bestehende Verträge über
+    andere Portfolio-Apps unberührt; der Nutzer muss ggf. eine alternative
+    2FA-Methode für diese Apps einrichten, soweit 2FA weiterhin verlangt wird.
+
+
+A5.9  Haftung (Authenticator)
+
+(1) Es gilt § 12 der Rahmen-AGB.
+
+(2) C2C haftet insbesondere nicht für Schäden aus Gerätverlust, fehlendem
+    Backup, Weitergabe von Codes/Secrets durch den Nutzer oder aus der
+    Nutzung unsicherer/jailbreak-/root-Geräte, soweit C2C dies nicht zu
+    vertreten hat.
+
+(3) C2C schuldet keinen Erfolg dahingehend, dass ein bestimmter Login stets
+    möglich ist, wenn Gerät, Uhrzeit, Secret oder Netzanbindung des Nutzers
+    fehlerhaft sind.
+
+
+================================================================================
+ANHANG – ÜBERSICHT „WAS GILT FÜR WEN?“
+================================================================================
+
+Genutzter Dienst                         | Anwendbare Teile
+-----------------------------------------+----------------------------------
+Nur C2C Cloud (Login/Identität)          | Teil A + Anlage 1
+C2C Authenticator (2FA)                  | Teil A + Anlage 5
+                                         | (+ Anlage 1 bei Cloud-Kopplung)
+Immoverwaltung ohne Bank-Connect         | Teil A + Anlage 1 (falls Cloud)
+                                         | + Anlage 2
+Immoverwaltung mit Bank-Connect (KID)    | Teil A + Anlage 1 (falls Cloud)
+                                         | + Anlage 2 + Anlage 4
+Handwerker                               | Teil A + Anlage 1 (falls Cloud)
+                                         | + Anlage 3
+Immoverwaltung + Handwerker              | Teil A + Anlage 1 + 2 + 3
+                                         | (+ 4 bei KID)
++ Authenticator zusätzlich               | jeweils + Anlage 5

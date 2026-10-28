@@ -1,0 +1,516 @@
+
+--------------------------------------------------------------------------------
+1. EINLEITUNG
+--------------------------------------------------------------------------------
+
+Willkommen bei der Datenschutzerklärung der Immoverwaltung-App (auch „ProMan“,
+nachfolgend „App“ oder „Dienst“).
+
+Der Schutz Ihrer personenbezogenen Daten hat für uns einen hohen Stellenwert.
+Diese Erklärung informiert Sie darüber, welche personenbezogenen Daten wir im
+Zusammenhang mit der Nutzung der App erheben, verarbeiten und speichern, zu
+welchen Zwecken dies geschieht, auf welcher Rechtsgrundlage, an wen Daten
+weitergegeben werden und welche Rechte Sie haben.
+
+Die Verarbeitung erfolgt im Einklang mit der Datenschutz-Grundverordnung
+(DSGVO), dem Bundesdatenschutzgesetz (BDSG) sowie – soweit Kontoinformationen
+betroffen sind – den Vorgaben des Zahlungsdiensteaufsichtsgesetzes (ZAG) und
+der PSD2.
+
+
+--------------------------------------------------------------------------------
+2. VERANTWORTLICHER
+--------------------------------------------------------------------------------
+
+Verantwortlich für die Datenverarbeitung im Rahmen der Immoverwaltung-App ist:
+
+C2C Softwareentwicklung Günaydin Einzelunternehmen - auch bezeichnet als "C2C" oder "C2C Tech" 
+Inhaber: Mehmet Günaydin
+Nobelstr. 3–5
+41189 Mönchengladbach
+Deutschland
+
+E-Mail (Datenschutz / Support):
+  serhanma.ozgul@c2c-tech.com
+  
+
+--------------------------------------------------------------------------------
+3. BEGRIFFLICHKEITEN (KURZ)
+--------------------------------------------------------------------------------
+
+• Personenbezogene Daten: alle Informationen, die sich auf eine identifizierte
+  oder identifizierbare natürliche Person beziehen (Art. 4 Nr. 1 DSGVO).
+• Verarbeitung: jeder Umgang mit personenbezogenen Daten (Erheben, Speichern,
+  Nutzen, Übermitteln, Löschen usw.).
+• Verantwortlicher: wer allein oder gemeinsam über Zwecke und Mittel der
+  Verarbeitung entscheidet.
+• Nutzer / User: registrierte Nutzer der App (typischerweise Vermieter /
+  Verwalter).
+• Betroffene Dritte: insbesondere Mieter und sonstige Personen, deren Daten
+  Nutzer in der App speichern.
+
+
+--------------------------------------------------------------------------------
+4. ZWECK DER APP UND ÜBERSICHT DER VERARBEITUNG
+--------------------------------------------------------------------------------
+
+Die App dient der digitalen Immobilien- und Mietverwaltung, insbesondere:
+
+• Benutzerkonto und Authentifizierung
+• Verwaltung von Objekten, Einheiten und Mietverhältnissen
+• Speicherung und Verwaltung von Mieterdaten und Vertragsdaten
+• Dokumentenerstellung, Dokumentenspeicher („Drive“) und Versand
+• OCR-/Scan-Funktionen zur Texterkennung aus Dokumenten/Bildern
+• Abrechnung / Jahresabrechnung und zugehörige Hilfsdaten
+• Mieteingangsüberwachung über Kontoinformationen (Kontoinformationsdienst)
+• Abrechnung der App-Nutzung / SEPA-Lastschrift (Stripe)
+• Support und Fehlersuche
+• auf der Web-Version: technische Bereitstellung und Reichweitenmessung
+
+Ohne die jeweils erforderlichen Daten können einzelne Funktionen nicht oder
+nur eingeschränkt bereitgestellt werden.
+
+
+--------------------------------------------------------------------------------
+5. KATEGORIEN PERSONENBEZOGENER DATEN
+--------------------------------------------------------------------------------
+
+5.1 Daten der registrierten Nutzer (Vermieter / Administratoren)
+
+• Stammdaten: Vorname, Nachname, E-Mail-Adresse, Anschrift (Straße,
+  Hausnummer, PLZ, Ort), Geschlecht/Anrede (soweit angegeben)
+• Zugangsdaten: Passwort (nur verschlüsselt / gehasht gespeichert),
+  Authentifizierungs- und Sitzungstoken
+• Rolleninformationen (z. B. Vermieter / Admin), Verknüpfungscodes
+• Zahlungsstatus / Freischaltung der App-Nutzung (z. B. paymentcheck)
+• Optional: Zwei-Faktor-Authentifizierung, Passkeys / biometrische
+  Freigabe auf dem Gerät (Face ID / Gerätebiometrie – biometrische
+  Rohdaten verbleiben auf dem Gerät und werden von uns nicht gespeichert)
+• Technische Nutzungsdaten: IP-Adresse (serverseitig in Logs), Gerät-/
+  Browserinformationen, Zeitstempel von Zugriffen, Spracheinstellung
+
+5.2 Daten von Mietern und sonstigen Dritten (vom Nutzer eingegeben)
+
+Nutzer können in der App personenbezogene Daten Dritter speichern. Dazu
+können insbesondere gehören:
+
+• Name, Vorname; ggf. Ehepartner (Name, Vorname)
+• E-Mail-Adresse, Telefonnummer
+• Ausweis-/Identifikationsnummer (id_number), Anrede/Geschlecht
+• Personenanzahl im Haushalt, Familienstand
+• Firmenname / Kennzeichnung als juristische Person
+• Mietvertragsdaten (Beginn/Ende, Miete, Kaution, Fälligkeitstag,
+  Mieterhöhungen, Zahlungsstatus)
+• Adressdaten des Mietobjekts
+• Für Jahresabrechnungen: temporäre Personenangaben (Name, Zeiträume,
+  Flächen-/Wohnungsbezug)
+• Kommunikationsinhalte beim Dokumentenversand (Empfängeradresse,
+  Betreff, Nachricht, Anhang)
+
+Wichtiger Hinweis an Nutzer: Wer Daten Dritter in die App eingibt, ist
+dafür verantwortlich, dass eine ausreichende Rechtsgrundlage gegenüber
+diesen Personen besteht (z. B. Vertrag, berechtigtes Interesse,
+Einwilligung) und dass die betroffenen Personen – soweit erforderlich –
+über die Verarbeitung informiert werden. Die Nutzer sind für die
+Rechtmäßigkeit der von ihnen eingestellten Drittdaten verantwortlich.
+
+5.3 Objektdaten
+
+• Adresse und Stammdaten von Immobilien/Objekten und Einheiten
+  (können mittelbar personenbezogen sein, wenn sie einer Person
+  zugeordnet werden können)
+
+5.4 Bank- und Kontodaten über den Kontoinformationsdienst (BANKSapi)
+
+Nach erfolgreicher Kontoanbindung und Datenübergabe verarbeiten wir
+insbesondere:
+
+• IBAN, BIC
+• Kontoinhaber, Bank-/Produktbezeichnung, Kontostatus
+• Kontostände / Salden (soweit geliefert)
+• Transaktionsdaten: Betrag, Buchungs-/Zahlungsdatum, Gegenpartei,
+  Gegenpartei-IBAN, Verwendungszweck / Purpose, technische
+  Transaktionskennungen
+• Technische Verbindungsdaten der Bankanbindung (z. B. access_id,
+  product_id, provider_id, Verbindungsstatus, letzte Synchronisierung)
+• Zuordnungen Mieter ↔ Bankkonto für den Mietabgleich (erwartete Beträge,
+  Toleranzen, Matching-Regeln, Mahn-/Erinnerungskonfiguration)
+
+Nicht von uns erhoben und nicht an uns übermittelt werden die
+Bank-Zugangsdaten (Online-Banking-Login / Merkmale der
+Kundenauthentifizierung). Diese werden ausschließlich bei BANKSapi bzw.
+der kontoführenden Bank eingegeben und verarbeitet (siehe Abschnitt 7).
+
+5.5 Zahlungsdaten für die App-Abrechnung (Stripe)
+
+• IBAN und damit zusammenhängende SEPA-Mandats-/Kundendaten über Stripe
+• Stripe-Kunden- und Zahlungsbezogene Kennungen
+• Rechnungs-/Billing-Informationen, soweit in der App angezeigt
+
+Kartendaten im klassischen Sinne werden – soweit genutzt – von Stripe
+verarbeitet; wir speichern keine vollständigen Zahlungsauthentifizierungs-
+daten der Bankzugänge.
+
+5.6 Dokumente und Dateien
+
+• Hochgeladene Dateien und Ordnerstrukturen im Drive
+• Erzeugte Dokumente (z. B. Mietverträge, Bescheinigungen, PDFs)
+• Scan-/Kamerabilder und daraus per OCR erkannte Textinhalte
+  (können Ausweise, Adressen und sonstige sensible Angaben enthalten,
+  wenn Nutzer solche Dokumente scannen)
+
+5.7 Geräteberechtigungen und lokale Daten
+
+Je nach Plattform und Funktion kann die App anfordern:
+
+• Kamera (Scannen / Upload)
+• Fotomediathek / Dateizugriff
+• Benachrichtigungen (lokale Erinnerungen, z. B. Mieterhöhungen)
+• Face ID / biometrische Gerätefreigabe (nur lokal)
+• Mikrofon (plattformbedingt bei Scan-/Medienfunktionen – nur soweit
+  vom Betriebssystem angefordert)
+
+Lokal auf dem Gerät können u. a. sichere Token, E-Mail, Spracheinstellung
+und temporäre Scan-Dateien gespeichert werden.
+
+
+--------------------------------------------------------------------------------
+6. RECHTSGRUNDLAGEN DER VERARBEITUNG
+--------------------------------------------------------------------------------
+
+Soweit nicht im Einzelfall anders angegeben, stützen wir die Verarbeitung auf:
+
+a) Art. 6 Abs. 1 lit. b DSGVO – Vertragserfüllung / vorvertragliche Maßnahmen
+   (Bereitstellung der App, Kontoverwaltung, Immobilien-/Mietverwaltung,
+   Dokumentenfunktionen, Support im Rahmen des Nutzungsvertrags)
+
+b) Art. 6 Abs. 1 lit. a DSGVO – Einwilligung
+   (insbesondere Kontoinformationsdienst / Abruf und Weiterverarbeitung von
+   Kontodaten; ggf. optionale Web-Analyse; Widerruf jederzeit möglich)
+
+c) Art. 6 Abs. 1 lit. f DSGVO – berechtigte Interessen
+   (IT-Sicherheit, Missbrauchsprävention, Fehleranalyse, Weiterentwicklung
+   der App, Durchsetzung von Rechtsansprüchen – jeweils unter Abwägung
+   Ihrer Interessen)
+
+d) Art. 6 Abs. 1 lit. c DSGVO – rechtliche Verpflichtung
+   (z. B. handels-/steuerrechtliche Aufbewahrung, Auskunft gegenüber
+   Behörden im gesetzlich vorgesehenen Rahmen)
+
+Für den Abruf von Kontoinformationen gelten ergänzend die besonderen
+Vorgaben des ZAG (insbesondere Einwilligung nach § 59 Abs. 2 ZAG), die
+im Rahmen des BANKSAPI-Prozesses eingeholt werden.
+
+
+--------------------------------------------------------------------------------
+7. KONTOINFORMATIONSDIENST ÜBER BANKSAPI (PSD2 / REG/PROTECT)
+--------------------------------------------------------------------------------
+
+7.1 Zweck
+
+Zur automatisierten Mieteingangsüberwachung (Abgleich eingehender
+Überweisungen mit erwarteten Mietzahlungen) nutzen wir den
+Kontoinformationsdienst (KID) der
+
+  BANKSapi Technology GmbH
+  Pettenkoferstr. 35
+  80336 München
+  Deutschland
+  Website: https://banksapi.de
+  Datenschutz: https://banksapi.de/datenschutz/
+
+BANKSapi ist als Zahlungsdienstleister zugelassen und wird durch die
+Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) beaufsichtigt.
+Technisches Modell: REG/Protect („PSD2-License-as-a-Service“). Eine eigene
+ZAG-Lizenz des App-Betreibers ist hierfür nicht erforderlich.
+
+Derzeit setzen wir den Kontoinformationsdienst ein. Ein
+Zahlungsauslösedienst (ZAD) ist Gegenstand dieser Erklärung nur, soweit er
+künftig freigeschaltet und gesondert kommuniziert wird.
+
+7.2 Verantwortlichkeiten (wichtig)
+
+Zwischen BANKSAPI und uns besteht vertraglich folgende Aufteilung:
+
+• BANKSAPI trägt die inhaltliche, operative und rechtliche Verantwortung
+  für die Erbringung der Zahlungsdienste (Kontoinformationsdienst), die
+  API und die dafür erforderliche Datenverarbeitung bis zum
+  Datenübergabepunkt an unsere Systeme. Dazu gehören insbesondere
+  Login-/Authentifizierungsvorgänge gegenüber der Bank, die starke
+  Kundenauthentifizierung (SCA) und die Sicherung der Bank-Zugangsdaten.
+  Bank-Zugangsdaten erhält unsere App zu keinem Zeitpunkt.
+
+• BANKSAPI holt die rechtlich erforderlichen Einwilligungen der
+  betroffenen Person ein (insbesondere nach § 59 Abs. 2 ZAG), einschließlich
+  der Einwilligung zur verschlüsselten Übermittlung von Kontoinformationen
+  an uns.
+
+• Ab Übergabe der abgerufenen Inhaltsdaten (z. B. Kontodaten,
+  Umsätze) am Datenübergabepunkt an unsere Anwendung sind wir für die
+  weitere Speicherung und Verarbeitung dieser Daten in der App
+  verantwortlich. Für diese Weiterverarbeitung holen wir – soweit
+  erforderlich – die Zustimmung der Nutzer im Rahmen der App ein.
+
+• Die inhaltliche und operative Verantwortung für den Betrieb der
+  Immoverwaltung-App selbst liegt bei C2C (siehe Abschnitt 2).
+
+Die eigenen Nutzerbedingungen und Datenschutzbestimmungen von BANKSAPI
+gelten ergänzend für den Zahlungsdienst-Prozess und werden im BANKSAPI-
+Webformular / REG/Protect-Flow eingebunden. Maßgeblich für BANKSAPI sind
+insbesondere die unter https://banksapi.de/datenschutz/ abrufbaren
+Informationen sowie die von BANKSAPI gegenüber dem User angezeigten
+Bedingungen.
+
+7.3 Ablauf der Kontoanbindung (vereinfacht)
+
+1. Start der Anbindung in der App
+2. Weiterleitung zum BANKSAPI-REG/Protect-Webformular
+3. Auswahl der Bank, Authentifizierung und SCA ausschließlich bei
+   BANKSAPI / der Bank
+4. Rückleitung in die App / das Web-Dashboard
+5. Auswahl des gewünschten Kontos / Produkts
+6. Speicherung der Anbindung und periodischer Abruf von
+   Kontoumsätzen zur Mieteingangsüberwachung
+7. Bei Bedarf erneute SCA / Aktualisierung der Verbindung
+
+7.4 Rechtsgrundlage für die Verarbeitung in unserer App
+
+• Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sowie die im BANKSAPI-Flow
+  eingeholte ZAG-Einwilligung für den Abruf und die Übermittlung
+• ergänzend Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO), soweit die
+  Mietüberwachung Bestandteil der gebuchten App-Leistung ist
+
+Die Einwilligung kann jederzeit mit Wirkung für die Zukunft widerrufen
+werden (z. B. durch Trennen/Löschen der Bankverbindung in der App und/oder
+über die bei BANKSAPI vorgesehenen Wege). Der Widerruf berührt nicht die
+Rechtmäßigkeit der bis dahin erfolgten Verarbeitung. Ohne wirksame
+Einwilligung / aktive Bankverbindung kann die automatische
+Mieteingangsüberwachung nicht (weiter) erbracht werden.
+
+7.5 Speicherung und Nutzung der Kontodaten bei uns
+
+Wir speichern und nutzen die übergebenen Kontodaten nur für:
+
+• Anzeige und Verwaltung der verknüpften Konten
+• Abgleich von Zahlungseingängen mit Mieterwartungen
+• Dokumentation von Matches / offenen Posten im Rahmen der App-Funktion
+• technische Pflege der Verbindung (Status, Sync, Fehlerbehandlung)
+
+Eine Nutzung zu unrelated Marketingzwecken findet nicht statt.
+
+
+--------------------------------------------------------------------------------
+8. ZAHLUNGSABWICKLUNG ÜBER STRIPE (APP-ABRECHNUNG)
+--------------------------------------------------------------------------------
+
+Für die Abrechnung der App-Nutzung (z. B. SEPA-Lastschrift / Mandat)
+setzen wir Stripe ein:
+
+  Stripe Payments Europe, Ltd. / Stripe, Inc.
+  Datenschutz: https://stripe.com/privacy
+
+Dabei können IBAN, Mandatsdaten und Stripe-Kundenkennungen verarbeitet
+werden. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b DSGVO (Vertragsdurchführung)
+sowie ggf. Art. 6 Abs. 1 lit. f DSGVO (zahlungsbezogene Betrugsprävention).
+
+Stripe kann Daten auch außerhalb der EU/des EWR verarbeiten; Absicherung
+erfolgt typischerweise über geeignete Garantien (z. B. Standardvertragsklauseln).
+Details entnehmen Sie der Datenschutzerklärung von Stripe.
+
+
+--------------------------------------------------------------------------------
+9. AUTHENTIFIZIERUNG UND C2C-CLOUD
+--------------------------------------------------------------------------------
+
+Für Login, Registrierung, Passwort-Reset, Sitzungsverwaltung und ggf.
+2FA/Passkeys nutzen wir neben unserem Immoverwaltungs-Backend auch
+C2C-Cloud-Dienste (Authentifizierungs-/Identitätskomponenten).
+
+Verarbeitet werden insbesondere E-Mail, Name, Authentifizierungsmerkmale
+und Token. Rechtsgrundlage: Art. 6 Abs. 1 lit. b und f DSGVO.
+
+
+--------------------------------------------------------------------------------
+10. HOSTING, BACKEND UND SPEICHERORTE
+--------------------------------------------------------------------------------
+
+• Anwendungsbackend / API zur Zeit Vercel
+  verbundene Infrastruktur an Neon DB
+• Web-Dashboard / Deep-Links: Firebase Hosting
+  (Google Ireland Ltd. / Google LLC)
+• Dokumentenspeicher (Drive): Objektspeicher über AWS S3 Superbase;
+  Dateien werden verschlüsselt übertragen
+• Adressautocomplete: Google Places / Maps Platform
+• Web-Analyse (nur Web): Google Firebase Analytics / Google Analytics
+  (siehe Abschnitt 14)
+
+Soweit Anbieter Daten in Drittländern (insbesondere USA) verarbeiten,
+erfolgt dies nur, soweit ein angemessenes Datenschutzniveau sichergestellt
+ist (z. B. Angemessenheitsbeschluss / EU-US Data Privacy Framework und/oder
+Standardvertragsklauseln) bzw. eine Einwilligung vorliegt.
+
+
+--------------------------------------------------------------------------------
+11. EMPFÄNGER UND KATEGORIEN VON EMPFÄNGERN
+--------------------------------------------------------------------------------
+
+Personenbezogene Daten können – soweit erforderlich – offengelegt werden an:
+
+• BANKSapi Technology GmbH (Kontoinformationsdienst)
+• Stripe (Zahlungsabwicklung der App)
+• Hosting-, Cloud- und Infrastrukturdienstleister (Backend, S3, Firebase)
+• Google (Places; Analytics auf der Web-Version)
+• E-Mail-/Versandinfrastruktur beim Dokumentenversand an vom Nutzer
+  angegebene Empfängeradressen
+• Behörden oder Gerichte, soweit wir gesetzlich dazu verpflichtet sind
+• professionelle Berater (Rechtsanwälte, Steuerberater) unter
+  Vertraulichkeit, soweit erforderlich
+
+Eine Weitergabe zu Werbezwecken an Dritte erfolgt nicht.
+
+
+--------------------------------------------------------------------------------
+12. SPEICHERDAUER / LÖSCHUNG
+--------------------------------------------------------------------------------
+
+Wir speichern personenbezogene Daten nur so lange, wie es für die genannten
+Zwecke erforderlich ist oder gesetzliche Aufbewahrungsfristen bestehen.
+
+Orientierung (bitte intern final festlegen und hier konkretisieren):
+
+• Nutzerkonto: bis zur Löschung des Kontos; danach Löschung bzw. Sperrung,
+  soweit keine Aufbewahrungspflichten entgegenstehen
+• Mieter-/Objekt-/Vertragsdaten: für die Dauer der Nutzung durch den
+  Vermieter; nach Löschung durch den Nutzer bzw. Kontolöschung, vorbehaltlich
+  gesetzlicher Fristen (z. B. steuerlich bis zu 10 Jahre)
+• Bankverbindungs- und Transaktionsdaten der Mietüberwachung: solange die
+  Verbindung aktiv ist und danach nur noch so lange, wie für Nachweis-,
+  Abrechnungs- oder Rechtsverteidigungszwecke erforderlich; bei Trennung
+  der Bankverbindung werden die nicht mehr benötigten Kontodaten gelöscht
+  oder gesperrt
+• Dokumente im Drive: bis zur Löschung durch den Nutzer / Kontolöschung
+• Server-Logs: typischerweise kurze Frist bis zu 90 Tage, sofern keine
+  Sicherheitsvorfälle eine längere Aufbewahrung erfordern
+• Stripe-/Rechnungsdaten: gemäß handels- und steuerrechtlichen Fristen
+
+Konto löschen:
+In der App kann die Kontolöschung beantragt werden (Funktion „Konto
+löschen“ / entsprechender API-Aufruf). Nach erfolgreicher Löschung werden
+Zugangsdaten lokal entfernt. Bitte beachten Sie, dass vollständige
+Löschung bei gesetzlichen Aufbewahrungspflichten oder bei bei BANKSAPI /
+Stripe gespeicherten Daten den dortigen Fristen und Prozessen unterliegen
+kann. Für BANKSAPI-Zugänge können zusätzliche Widerrufs-/Löschwege bei
+BANKSAPI bestehen.
+
+
+--------------------------------------------------------------------------------
+13. RECHTE DER BETROFFENEN PERSONEN
+--------------------------------------------------------------------------------
+
+Sie haben nach Maßgabe der DSGVO insbesondere folgende Rechte:
+
+• Auskunft (Art. 15 DSGVO)
+• Berichtigung (Art. 16 DSGVO)
+• Löschung (Art. 17 DSGVO)
+• Einschränkung der Verarbeitung (Art. 18 DSGVO)
+• Datenübertragbarkeit (Art. 20 DSGVO)
+• Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. e
+  oder f DSGVO (Art. 21 DSGVO) – bei Direktwerbung jederzeit ohne Angabe
+  von Gründen
+• Widerruf erteilter Einwilligungen (Art. 7 Abs. 3 DSGVO) mit Wirkung
+  für die Zukunft
+• Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO), z. B. der für
+  Ihren Wohnsitz oder für unseren Sitz zuständigen Behörde
+
+Für Nordrhein-Westfalen (Sitz Mönchengladbach) ist u. a. zuständig:
+  Landesbeauftragte für Datenschutz und Informationsfreiheit NRW (LDI NRW)
+  [Aktuelle Kontaktdaten: https://www.ldi.nrw.de]
+
+Zur Ausübung Ihrer Rechte genügt eine formlose Mitteilung an die in
+Abschnitt 2 genannten Kontaktdaten.
+
+Soweit Daten im BANKSAPI-Zahlungsdienstprozess betroffen sind, können
+Rechte auch gegenüber BANKSAPI geltend gemacht werden
+(Datenschutzkontakt laut BANKSAPI-Datenschutzerklärung, derzeit u. a.
+datenschutz@banksapi.de).
+
+
+--------------------------------------------------------------------------------
+14. COOKIES, TRACKING UND WEB-VERSION
+--------------------------------------------------------------------------------
+
+Die native Mobile-App setzt keine klassischen Browser-Cookies.
+
+Bei Nutzung der Web-Version / des Web-Dashboards können technisch notwendige
+Speicherungen (z. B. Session/Local Storage für Login und Sprache) erfolgen.
+Darüber hinaus kann Firebase Analytics / Google Analytics eingesetzt werden,
+um die Nutzung der Web-Oberfläche statistisch auszuwerten.
+
+Soweit nicht technisch erforderlich, erfolgt Analyse-Tracking nur auf Basis
+einer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) bzw. – sofern rechtlich
+zulässig anders ausgestaltet – nach den dann jeweils angezeigten
+Consent-Hinweisen.
+
+Details zu Google:
+https://policies.google.com/privacy
+
+
+--------------------------------------------------------------------------------
+15. AUTOMATISIERTE ENTSCHEIDUNGSFINDUNG / PROFILING
+--------------------------------------------------------------------------------
+
+Eine ausschließlich automatisierte Entscheidungsfindung mit Rechtswirkung
+im Sinne von Art. 22 DSGVO findet durch uns nicht statt.
+
+Die Mieteingangsüberwachung gleicht Transaktionen regelbasiert mit
+erwarteten Mietzahlungen ab und unterstützt Nutzer bei der Verwaltung;
+verbindliche rechtliche Entscheidungen gegenüber Mietern trifft die App
+nicht selbstständig.
+
+
+--------------------------------------------------------------------------------
+16. DATENSICHERHEIT
+--------------------------------------------------------------------------------
+
+Wir treffen angemessene technische und organisatorische Maßnahmen
+(Art. 32 DSGVO), u. a.:
+
+• Transportverschlüsselung (TLS/HTTPS)
+• Zugriffsbeschränkung durch Authentifizierung / Token
+• getrennte Speicherung sensibler Zugangsdaten bei BANKSapi
+  (Bank-Logins erreichen uns nicht)
+• verschlüsselte lokale Speicherung von Session-Token auf dem Gerät
+• Berechtigungskonzept auf Server-Seite
+
+Trotz aller Sorgfalt kann keine absolute Sicherheit bei der Übertragung
+über das Internet gewährleistet werden.
+
+
+--------------------------------------------------------------------------------
+17. KINDER / MINDERjährIGE
+--------------------------------------------------------------------------------
+
+Die App richtet sich an volljährige Nutzer zur beruflichen bzw.
+Immobilienverwaltung. Wir erheben wissentlich keine Daten von Kindern
+unter 16 Jahren.
+
+
+--------------------------------------------------------------------------------
+18. ÄNDERUNGEN DIESER DATENSCHUTZERKLÄRUNG
+--------------------------------------------------------------------------------
+
+Wir können diese Datenschutzerklärung anpassen, wenn sich die App, die
+Rechtslage oder eingesetzte Dienste ändern. Die jeweils aktuelle Fassung
+ist in der App bzw. unter der bereitgestellten Fundstelle abrufbar.
+Maßgeblich ist das oben angegebene Datum „Stand“.
+
+
+--------------------------------------------------------------------------------
+19. KONTAKT
+--------------------------------------------------------------------------------
+
+Fragen zum Datenschutz richten Sie bitte an:
+
+C2C Softwareentwicklung Günaydin - "C2C" / "C2C Tech" - Mehmet Günaydin
+Nobelstr. 3–5, 41189 Mönchengladbach
+E-Mail: serhanma.ozgul@c2c-tech.com

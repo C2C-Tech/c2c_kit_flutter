@@ -26,6 +26,10 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
+    - assets/legal/privacy_de.txt
+    - assets/legal/privacy_en.txt
+    - assets/legal/terms_de.txt
+    - assets/legal/terms_en.txt
   fonts:
     - family: Poppins
       fonts:

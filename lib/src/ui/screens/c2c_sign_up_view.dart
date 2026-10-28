@@ -37,6 +37,7 @@ class _C2cSignUpViewState extends State<C2cSignUpView> {
   static const _otpLength = 6;
 
   final _formKey = GlobalKey<FormState>();
+  final _legalConsentKey = GlobalKey<KitLegalConsentState>();
 
   late final TextEditingController _nameController;
   late final TextEditingController _surnameController;
@@ -137,6 +138,12 @@ class _C2cSignUpViewState extends State<C2cSignUpView> {
   }
 
   Future<void> _submit() async {
+    final KitLegalConsentState? consent = _legalConsentKey.currentState;
+    if (consent == null || !consent.bothAccepted) {
+      await consent?.showRequiredDialog(context);
+      return;
+    }
+
     if (!_formKey.currentState!.validate()) return;
 
     final l10n = _l10n;
@@ -504,6 +511,11 @@ class _C2cSignUpViewState extends State<C2cSignUpView> {
                 ],
               ),
             ),
+            const SizedBox(height: AppDimensions.spacing16),
+            KitLegalConsent(
+              key: _legalConsentKey,
+              locale: widget.locale,
+            ),
             const SizedBox(height: AppDimensions.spacing24),
             CustomButton(
               label: l10n.signUp,
@@ -523,7 +535,6 @@ class _C2cSignUpViewState extends State<C2cSignUpView> {
                 ),
               ),
             ],
-            KitLegalLinksFooter(locale: widget.locale),
           ],
         ),
       ),

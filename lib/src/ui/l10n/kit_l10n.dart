@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-part 'kit_l10n_privacy.dart';
-part 'kit_l10n_terms.dart';
+import '../../../constants/apps.dart';
 
 /// Built-in English / German copy for kit auth UI and legal screens.
 ///
@@ -23,6 +22,28 @@ class KitL10n {
   String get continueSignIn => _t('Sign in', 'Anmelden');
   String welcomeTo(String appName) =>
       isGerman ? 'Willkommen bei $appName' : 'Welcome to $appName';
+  String welcomeName(String name) =>
+      isGerman ? 'Willkommen $name' : 'Welcome $name';
+  String get maintenanceGreetingMorning => 'Mahlzeit Meister';
+  String get maintenanceGreetingAfternoon => 'Nabend Meister';
+
+  /// Login header title for [app], using optional [displayName] (ppm) and local time (maintenance).
+  String loginTitle(C2cApp app, {String? displayName, DateTime? now}) {
+    switch (app) {
+      case C2cApp.ppm:
+        final String? name = displayName?.trim();
+        if (name != null && name.isNotEmpty) return welcomeName(name);
+        return welcomeTo(app.name);
+      case C2cApp.maintenance:
+        final int hour = (now ?? DateTime.now()).hour;
+        return hour < 12
+            ? maintenanceGreetingMorning
+            : maintenanceGreetingAfternoon;
+      case C2cApp.authenticator:
+        return welcomeTo(app.name);
+    }
+  }
+
   String get createAccountSubtitle => _t(
     'Fill in your details to create your C2C account.',
     'Geben Sie Ihre Daten ein, um Ihr C2C-Konto zu erstellen.',
@@ -238,12 +259,30 @@ class KitL10n {
   /// Short labels for inline legal links on auth screens.
   String get termsShort => _t('Terms & Conditions', 'AGB');
   String get privacyShort => _t('Privacy Policy', 'Datenschutzrichtlinie');
-  String get legalFooterPrefix => _t(
-    'By continuing, you agree to our ',
-    'Mit der Fortsetzung stimmen Sie den ',
+
+  /// Sign-up legal consent section.
+  String get legalSectionTitle => _t('Legal', 'Rechtliches');
+  String get legalConsentTapToRead =>
+      _t('Tap to read', 'Tippen zum Lesen');
+  String get legalConsentTapToAccept =>
+      _t('Tap the checkbox to accept', 'Tippen Sie auf das Kästchen zum Akzeptieren');
+  String get legalConsentAccepted => _t('Accepted', 'Akzeptiert');
+  String get legalConsentRequiredTitle =>
+      _t('Agreements required', 'Zustimmung erforderlich');
+  String get legalConsentRequiredBody => _t(
+    'Please read and accept the Terms & Conditions and Privacy Policy to continue.',
+    'Bitte lesen und akzeptieren Sie die AGB und die Datenschutzrichtlinie, um fortzufahren.',
   );
-  String get legalFooterAnd => _t(' and ', ' und der ');
-  String get legalFooterSuffix => _t('.', ' zu.');
+  String get verstanden => _t('OK', 'Verstanden');
+
+  /// Legal document screen chrome (body lives in assets/legal/*.txt).
+  String get privacyPolicy => _t('Privacy Policy', 'Datenschutzrichtlinie');
+  String get termsAndConditions =>
+      _t('Terms and Conditions', 'Allgemeine Geschäftsbedingungen');
+  String get privacyMasthead =>
+      _t('C2C Tech · Immoverwaltung', 'C2C Tech · Immoverwaltung');
+  String get termsMasthead =>
+      _t('C2C Cloud Portfolio', 'C2C Cloud Portfolio');
 
   String fieldRequired(String field) =>
       isGerman ? 'Bitte $field eingeben' : 'Please enter $field';

@@ -19,6 +19,7 @@ class C2cAuthShell extends StatelessWidget {
     this.subtitle,
     this.compactHeader = false,
     this.showHeader = true,
+    this.showPunchLine = true,
   });
 
   final C2cApp app;
@@ -28,6 +29,7 @@ class C2cAuthShell extends StatelessWidget {
   final String? subtitle;
   final bool compactHeader;
   final bool showHeader;
+  final bool showPunchLine;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +74,7 @@ class C2cAuthShell extends StatelessWidget {
                       title: title,
                       subtitle: subtitle,
                       compact: compactHeader,
+                      showPunchLine: showPunchLine,
                     ),
                     if (compactHeader &&
                         compactSubtitle != null &&

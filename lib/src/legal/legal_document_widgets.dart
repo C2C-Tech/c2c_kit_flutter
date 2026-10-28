@@ -1,541 +1,485 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../constants/colors.dart';
 import '../../constants/dimensions.dart';
 import '../../constants/extras.dart';
 import '../ui/widgets/custom_app_bar.dart';
+import 'legal_document_parser.dart';
 
-/// Shared C2C legal document chrome — Poppins, blue hero, section cards.
+/// Package asset keys for legal source documents (DE verbatim / EN prepared).
+abstract final class KitLegalAssets {
+  static const String package = 'c2c_kit_flutter';
+
+  static String privacy(bool german) => german
+      ? 'packages/$package/assets/legal/privacy_de.txt'
+      : 'packages/$package/assets/legal/privacy_en.txt';
+
+  static String terms(bool german) => german
+      ? 'packages/$package/assets/legal/terms_de.txt'
+      : 'packages/$package/assets/legal/terms_en.txt';
+
+  static Future<String> load(String assetKey) =>
+      rootBundle.loadString(assetKey);
+}
+
+/// Editorial legal reader — continuous reading column, C2C blue ink, no cards.
 class LegalDocumentScaffold extends StatefulWidget {
   const LegalDocumentScaffold({
     super.key,
     required this.title,
-    required this.heroIcon,
-    required this.heroTitle,
-    required this.heroBody,
-    this.heroBadge,
-    required this.sections,
+    required this.assetKey,
+    required this.mastheadLabel,
+    this.mastheadIcon = Icons.menu_book_outlined,
   });
 
   final String title;
-  final IconData heroIcon;
-  final String heroTitle;
-  final String heroBody;
-  final String? heroBadge;
-  final List<Widget> sections;
+  final String assetKey;
+  final String mastheadLabel;
+  final IconData mastheadIcon;
 
   @override
   State<LegalDocumentScaffold> createState() => _LegalDocumentScaffoldState();
 }
 
 class _LegalDocumentScaffoldState extends State<LegalDocumentScaffold> {
-  final ScrollController _scrollController = ScrollController();
+  final ScrollController _scroll = ScrollController();
+  late final Future<List<LegalBlock>> _document;
+
+  double _progress = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _document = _load();
+    _scroll.addListener(_onScroll);
+  }
+
+  Future<List<LegalBlock>> _load() async {
+    final String raw = await KitLegalAssets.load(widget.assetKey);
+    return const LegalDocumentParser().parse(raw);
+  }
+
+  void _onScroll() {
+    if (!_scroll.hasClients || !_scroll.position.hasContentDimensions) return;
+    final double max = _scroll.position.maxScrollExtent;
+    final double next = max <= 0 ? 0 : (_scroll.offset / max).clamp(0.0, 1.0);
+    if ((next - _progress).abs() > 0.002) {
+      setState(() => _progress = next);
+    }
+  }
 
   @override
   void dispose() {
-    _scrollController.dispose();
+    _scroll.removeListener(_onScroll);
+    _scroll.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final double pad = AppDimensions.contentPadding(context);
+
     return Scaffold(
-      backgroundColor: KitColors.background,
+      backgroundColor: const Color(0xFFF3F6FA),
       appBar: CustomAppBar(title: widget.title),
-      body: Container(
-        width: double.infinity,
-        alignment: Alignment.topLeft,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              KitColors.primaryLight.withValues(alpha: 0.14),
-              KitColors.background,
-              KitColors.background,
-            ],
-            stops: const [0, 0.28, 1],
-          ),
-        ),
-        // RTL around Scrollbar only → thumb sits on the physical left edge.
-        // Inner LTR keeps legal copy reading left-to-right.
-        child: Directionality(
-          textDirection: TextDirection.rtl,
-          child: RawScrollbar(
-            controller: _scrollController,
-            thumbVisibility: true,
-            trackVisibility: true,
-            thickness: 4,
-            radius: const Radius.circular(8),
-            padding: const EdgeInsets.only(left: 2, top: 8, bottom: 8),
-            thumbColor: KitColors.primary.withValues(alpha: 0.45),
-            trackColor: KitColors.primary.withValues(alpha: 0.08),
-            trackBorderColor: Colors.transparent,
-            child: Directionality(
-              textDirection: TextDirection.ltr,
-              child: DefaultTextStyle.merge(
-                style: const TextStyle(fontFamily: 'Poppins'),
-                child: ListView(
-                  controller: _scrollController,
-                  padding: const EdgeInsets.fromLTRB(
-                    AppDimensions.spacing16,
-                    AppDimensions.spacing16,
-                    AppDimensions.spacing12,
-                    40,
-                  ),
-                  children: [
-                    LegalHeroBanner(
-                      icon: widget.heroIcon,
-                      title: widget.heroTitle,
-                      body: widget.heroBody,
-                      badge: widget.heroBadge,
-                    )
-                        .animate()
-                        .fadeIn(duration: AppDurations.normal)
-                        .slideY(
-                          begin: 0.06,
-                          end: 0,
-                          duration: AppDurations.normal,
-                          curve: Curves.easeOutCubic,
+      body: Column(
+        children: [
+          _ReadingProgress(value: _progress),
+          Expanded(
+            child: FutureBuilder<List<LegalBlock>>(
+              future: _document,
+              builder: (
+                BuildContext context,
+                AsyncSnapshot<List<LegalBlock>> snap,
+              ) {
+                if (snap.connectionState != ConnectionState.done) {
+                  return const Center(
+                    child: CircularProgressIndicator(color: KitColors.primary),
+                  );
+                }
+                if (snap.hasError || snap.data == null) {
+                  return Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(pad),
+                      child: Text(
+                        snap.error?.toString() ?? 'Document unavailable',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontFamily: 'Poppins',
+                          color: KitColors.textSecondary,
                         ),
-                    const SizedBox(height: AppDimensions.spacing20),
-                    ...widget.sections.asMap().entries.map(
-                      (MapEntry<int, Widget> entry) {
-                        final int index = entry.key;
-                        return Padding(
-                          padding: const EdgeInsets.only(
-                            bottom: AppDimensions.spacing16,
-                          ),
-                          child: entry.value
-                              .animate()
-                              .fadeIn(
-                                delay: AppDurations.fast * (index + 1),
-                                duration: AppDurations.normal,
-                              )
-                              .slideY(
-                                begin: 0.04,
-                                end: 0,
-                                delay: AppDurations.fast * (index + 1),
-                                duration: AppDurations.normal,
-                                curve: Curves.easeOutCubic,
-                              ),
-                        );
-                      },
+                      ),
                     ),
-                  ],
+                  );
+                }
+
+                final List<LegalBlock> blocks = snap.data!;
+                return Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 720),
+                    child: Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: RawScrollbar(
+                        controller: _scroll,
+                        thumbVisibility: true,
+                        thickness: 3,
+                        radius: const Radius.circular(8),
+                        thumbColor: KitColors.primary.withValues(alpha: 0.35),
+                        child: Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: ListView(
+                            controller: _scroll,
+                            padding: EdgeInsets.fromLTRB(
+                              pad,
+                              AppDimensions.spacing20,
+                              pad,
+                              AppDimensions.spacing48,
+                            ),
+                            children: [
+                              _DocumentMasthead(
+                                icon: widget.mastheadIcon,
+                                label: widget.mastheadLabel,
+                                title: widget.title,
+                              )
+                                  .animate()
+                                  .fadeIn(duration: AppDurations.fast)
+                                  .moveY(
+                                    begin: 8,
+                                    end: 0,
+                                    duration: AppDurations.normal,
+                                    curve: Curves.easeOutCubic,
+                                  ),
+                              const SizedBox(height: AppDimensions.spacing24),
+                              ..._buildBlocks(blocks),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _buildBlocks(List<LegalBlock> blocks) {
+    final List<Widget> widgets = <Widget>[];
+    for (var i = 0; i < blocks.length; i++) {
+      final LegalBlock block = blocks[i];
+      widgets.add(
+        Padding(
+          padding: EdgeInsets.only(
+            bottom: switch (block.kind) {
+              LegalBlockKind.partBanner => 20,
+              LegalBlockKind.sectionTitle => 14,
+              LegalBlockKind.subHeading => 8,
+              LegalBlockKind.paragraph => 12,
+              LegalBlockKind.bullet => 8,
+              LegalBlockKind.numbered => 8,
+              LegalBlockKind.preformatted => 12,
+            },
+          ),
+          child: _LegalBlockView(block: block),
+        ),
+      );
+    }
+    return widgets;
+  }
+}
+
+class _ReadingProgress extends StatelessWidget {
+  const _ReadingProgress({required this.value});
+
+  final double value;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 3,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const ColoredBox(color: Color(0xFFE2E8F0)),
+          FractionallySizedBox(
+            alignment: Alignment.centerLeft,
+            widthFactor: value.clamp(0.0, 1.0),
+            child: const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [KitColors.primary, KitColors.teal],
                 ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
 }
 
-class LegalHeroBanner extends StatelessWidget {
-  const LegalHeroBanner({
-    super.key,
+class _DocumentMasthead extends StatelessWidget {
+  const _DocumentMasthead({
     required this.icon,
+    required this.label,
     required this.title,
-    required this.body,
-    this.badge,
   });
 
   final IconData icon;
+  final String label;
   final String title;
-  final String body;
-  final String? badge;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(AppDimensions.spacing20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppDimensions.radius24),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            KitColors.primary,
-            KitColors.blueGlow,
-            KitColors.primaryDark,
-          ],
-          stops: [0, 0.55, 1],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: KitColors.primaryDark.withValues(alpha: 0.28),
-            blurRadius: 28,
-            offset: const Offset(0, 14),
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            right: -20,
-            top: -30,
-            child: IgnorePointer(
-              child: Container(
-                width: 140,
-                height: 140,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: KitColors.white.withValues(alpha: 0.08),
-                ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 4,
+              height: 22,
+              decoration: BoxDecoration(
+                color: KitColors.teal,
+                borderRadius: BorderRadius.circular(2),
               ),
             ),
-          ),
-          Positioned(
-            right: 40,
-            bottom: -50,
-            child: IgnorePointer(
-              child: Container(
-                width: 110,
-                height: 110,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: KitColors.teal.withValues(alpha: 0.18),
-                ),
-              ),
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: KitColors.white.withValues(alpha: 0.16),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: KitColors.white.withValues(alpha: 0.22),
-                      ),
-                    ),
-                    child: Icon(icon, color: KitColors.white, size: 24),
-                  ),
-                  if (badge != null) ...[
-                    const Spacer(),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: KitColors.white.withValues(alpha: 0.14),
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(
-                          color: KitColors.white.withValues(alpha: 0.2),
-                        ),
-                      ),
-                      child: Text(
-                        badge!,
-                        style: TextStyle(
-                          fontFamily: 'Poppins',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: KitColors.white.withValues(alpha: 0.92),
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-              const SizedBox(height: AppDimensions.spacing20),
-              Text(
-                title,
-                textAlign: TextAlign.left,
-                style: const TextStyle(
-                  fontFamily: 'Poppins',
-                  fontSize: 28,
-                  fontWeight: FontWeight.w700,
-                  height: 1.25,
-                  color: KitColors.white,
-                ),
-              ),
-              const SizedBox(height: AppDimensions.spacing12),
-              Text(
-                body,
-                textAlign: TextAlign.left,
+            const SizedBox(width: 12),
+            Icon(icon, size: 18, color: KitColors.primary),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                label,
                 style: TextStyle(
                   fontFamily: 'Poppins',
-                  fontSize: 16,
-                  height: 1.55,
-                  fontWeight: FontWeight.w400,
-                  color: KitColors.white.withValues(alpha: 0.88),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 0.2,
+                  color: KitColors.primary.withValues(alpha: 0.9),
                 ),
               ),
-            ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Text(
+          title,
+          style: const TextStyle(
+            fontFamily: 'Poppins',
+            fontSize: 28,
+            fontWeight: FontWeight.w700,
+            height: 1.2,
+            color: KitColors.textPrimary,
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class LegalSectionCard extends StatelessWidget {
-  const LegalSectionCard({
-    super.key,
-    required this.title,
-    required this.children,
-    this.icon,
-    this.accentTeal = false,
-  });
-
-  final String title;
-  final List<Widget> children;
-  final IconData? icon;
-  final bool accentTeal;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color accent = accentTeal ? KitColors.teal : KitColors.primary;
-
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: KitColors.surface,
-        borderRadius: BorderRadius.circular(AppDimensions.radius20),
-        border: Border.all(color: KitColors.border.withValues(alpha: 0.7)),
-        boxShadow: const [
-          BoxShadow(
-            color: KitColors.shadow,
-            blurRadius: 20,
-            offset: Offset(0, 8),
-          ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(height: 3, color: accent),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    if (icon != null) ...[
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: accent.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Icon(icon, size: 20, color: accent),
-                      ),
-                      const SizedBox(width: AppDimensions.spacing12),
-                    ],
-                    Expanded(
-                      child: Text(
-                        title,
-                        textAlign: TextAlign.left,
-                        style: const TextStyle(
-                          fontFamily: 'Poppins',
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                          height: 1.3,
-                          color: KitColors.textPrimary,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppDimensions.spacing16),
-                ...children,
+        ),
+        const SizedBox(height: 16),
+        Container(
+          height: 1,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                KitColors.primary.withValues(alpha: 0.55),
+                KitColors.teal.withValues(alpha: 0.25),
+                Colors.transparent,
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class LegalSubHeading extends StatelessWidget {
-  const LegalSubHeading(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 14, bottom: 6),
-      child: Text(
-        text,
-        textAlign: TextAlign.left,
-        style: const TextStyle(
-          fontFamily: 'Poppins',
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          height: 1.4,
-          color: KitColors.textPrimary,
         ),
-      ),
+      ],
     );
   }
 }
 
-class LegalBodyText extends StatelessWidget {
-  const LegalBodyText(this.text, {super.key});
+class _LegalBlockView extends StatelessWidget {
+  const _LegalBlockView({required this.block});
 
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Text(
-        text,
-        textAlign: TextAlign.left,
-        style: const TextStyle(
-          fontFamily: 'Poppins',
-          fontSize: 16,
-          height: 1.65,
-          fontWeight: FontWeight.w400,
-          color: KitColors.textSecondary,
-        ),
-      ),
-    );
-  }
-}
-
-class LegalBulletItem extends StatelessWidget {
-  const LegalBulletItem(this.text, {super.key});
-
-  final String text;
+  final LegalBlock block;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            margin: const EdgeInsets.only(top: 9),
-            width: 6,
-            height: 6,
-            decoration: BoxDecoration(
-              color: KitColors.primary.withValues(alpha: 0.7),
-              shape: BoxShape.circle,
-            ),
+    switch (block.kind) {
+      case LegalBlockKind.partBanner:
+        return _PartBanner(text: block.text);
+      case LegalBlockKind.sectionTitle:
+        return _SectionTitle(text: block.text);
+      case LegalBlockKind.subHeading:
+        return Text(
+          block.text,
+          style: const TextStyle(
+            fontFamily: 'Poppins',
+            fontSize: 15.5,
+            fontWeight: FontWeight.w600,
+            height: 1.4,
+            color: KitColors.textPrimary,
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              text,
-              textAlign: TextAlign.left,
-              style: const TextStyle(
-                fontFamily: 'Poppins',
-                fontSize: 16,
-                height: 1.6,
-                fontWeight: FontWeight.w400,
-                color: KitColors.textSecondary,
+        );
+      case LegalBlockKind.paragraph:
+        return Text(
+          block.text,
+          style: const TextStyle(
+            fontFamily: 'Poppins',
+            fontSize: 15,
+            fontWeight: FontWeight.w400,
+            height: 1.72,
+            color: Color(0xFF334155),
+          ),
+        );
+      case LegalBlockKind.bullet:
+        return _BulletRow(text: block.text);
+      case LegalBlockKind.numbered:
+        return Text(
+          block.text,
+          style: const TextStyle(
+            fontFamily: 'Poppins',
+            fontSize: 15,
+            fontWeight: FontWeight.w400,
+            height: 1.72,
+            color: Color(0xFF334155),
+          ),
+        );
+      case LegalBlockKind.preformatted:
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: KitColors.primaryMuted.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(10),
+            border: Border(
+              left: BorderSide(
+                color: KitColors.primary.withValues(alpha: 0.45),
+                width: 3,
               ),
             ),
           ),
-        ],
+          child: Text(
+            block.text,
+            style: const TextStyle(
+              fontFamily: 'Poppins',
+              fontSize: 13.5,
+              fontWeight: FontWeight.w400,
+              height: 1.55,
+              color: KitColors.textPrimary,
+            ),
+          ),
+        );
+    }
+  }
+}
+
+class _PartBanner extends StatelessWidget {
+  const _PartBanner({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: [KitColors.primary, KitColors.darkBlue],
+        ),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          height: 1.35,
+          color: KitColors.white,
+        ),
       ),
     );
   }
 }
 
-class LegalContactCard extends StatelessWidget {
-  const LegalContactCard({
-    super.key,
-    required this.title,
-    required this.address,
-    required this.email,
-    this.footerLines = const [],
-  });
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.text});
 
-  final String title;
-  final String address;
-  final String email;
-  final List<String> footerLines;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
-    return LegalSectionCard(
-      title: title,
-      icon: Icons.mail_outline_rounded,
-      accentTeal: true,
-      children: [
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: KitColors.primaryMuted,
-            borderRadius: BorderRadius.circular(AppDimensions.radius12),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                address,
-                textAlign: TextAlign.left,
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              width: 3,
+              decoration: BoxDecoration(
+                color: KitColors.primary,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                text,
                 style: const TextStyle(
                   fontFamily: 'Poppins',
-                  fontSize: 16,
-                  height: 1.6,
-                  fontWeight: FontWeight.w500,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                  height: 1.35,
                   color: KitColors.textPrimary,
                 ),
               ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  const Icon(
-                    Icons.email_outlined,
-                    size: 18,
-                    color: KitColors.primary,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      email.replaceFirst(RegExp(r'^(Email|E-Mail):\s*'), ''),
-                      textAlign: TextAlign.left,
-                      style: const TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                        color: KitColors.primary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-        if (footerLines.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          ...footerLines.map(
-            (String line) => Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Text(
-                line,
-                textAlign: TextAlign.left,
-                style: const TextStyle(
-                  fontFamily: 'Poppins',
-                  fontSize: 14,
-                  height: 1.5,
-                  color: KitColors.textHint,
-                ),
-              ),
+      ),
+    );
+  }
+}
+
+class _BulletRow extends StatelessWidget {
+  const _BulletRow({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 9),
+          child: Container(
+            width: 6,
+            height: 6,
+            decoration: const BoxDecoration(
+              color: KitColors.teal,
+              shape: BoxShape.circle,
             ),
           ),
-        ],
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(
+              fontFamily: 'Poppins',
+              fontSize: 15,
+              fontWeight: FontWeight.w400,
+              height: 1.68,
+              color: Color(0xFF334155),
+            ),
+          ),
+        ),
       ],
     );
   }
