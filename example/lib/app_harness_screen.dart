@@ -19,19 +19,16 @@ class _AppHarnessScreenState extends State<AppHarnessScreen> {
   Locale _locale = const Locale('en');
   AuthTokens? _tokens;
   String? _email;
-  String? _displayName;
+
+  /// Demo only: host would load this from local storage and pass to the kit.
+  static const String _demoDisplayName = 'Ali';
 
   C2cApp get _app => widget.app;
 
-  Future<void> _onAuth(
-    AuthTokens tokens,
-    String email, [
-    String? displayName,
-  ]) async {
+  Future<void> _onAuth(AuthTokens tokens, String email) async {
     setState(() {
       _tokens = tokens;
       _email = email;
-      if (displayName != null) _displayName = displayName;
     });
   }
 
@@ -43,19 +40,19 @@ class _AppHarnessScreenState extends State<AppHarnessScreen> {
           locale: _locale,
           isDebugMode: kDebugMode,
           initialEmail: _email ?? _demoEmail,
-          initialDisplayName: _displayName,
+          initialDisplayName: _app == C2cApp.ppm ? _demoDisplayName : null,
           initialPassword: _demoPassword,
           onSignUp: () {
             Navigator.of(loginContext).pop();
             _openSignUp();
           },
-          onSuccess: (tokens, email, [displayName]) async {
+          onSuccess: (tokens, email) async {
             Navigator.of(loginContext).pop();
-            await _onAuth(tokens, email, displayName);
+            await _onAuth(tokens, email);
           },
-          onPasskeySuccess: (tokens, email, [displayName]) async {
+          onPasskeySuccess: (tokens, email) async {
             Navigator.of(loginContext).pop();
-            await _onAuth(tokens, email, displayName);
+            await _onAuth(tokens, email);
           },
         ),
       ),
@@ -224,7 +221,6 @@ class _AppHarnessScreenState extends State<AppHarnessScreen> {
               if (signedIn) ...[
                 _SessionCard(
                   email: _email ?? '',
-                  displayName: _displayName,
                   applicationId: _app.applicationId,
                   onLogout: _logout,
                 ),
@@ -309,13 +305,11 @@ class _SectionLabel extends StatelessWidget {
 class _SessionCard extends StatelessWidget {
   const _SessionCard({
     required this.email,
-    required this.displayName,
     required this.applicationId,
     required this.onLogout,
   });
 
   final String email;
-  final String? displayName;
   final String applicationId;
   final VoidCallback onLogout;
 
@@ -349,16 +343,6 @@ class _SessionCard extends StatelessWidget {
               color: KitColors.textPrimary,
             ),
           ),
-          if (displayName != null && displayName!.isNotEmpty) ...[
-            const SizedBox(height: 2),
-            Text(
-              displayName!,
-              style: const TextStyle(
-                fontSize: 13,
-                color: KitColors.textSecondary,
-              ),
-            ),
-          ],
           const SizedBox(height: 4),
           Text(
             'Application-ID: $applicationId',

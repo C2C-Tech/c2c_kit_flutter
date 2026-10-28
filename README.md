@@ -125,24 +125,24 @@ Locale defaults to **German** (`KitL10n.defaultLocale`). Pass `locale: Locale('e
 C2cLoginScreen(
   app: C2cApp.maintenance,
   onSignUp: () => ...,
-  onSuccess: (tokens, email, [displayName]) async {
+  onSuccess: (tokens, email) async {
     await saveTokens(tokens); // app storage
   },
 )
 ```
 
-Uses the built-in kit logo (`C2cLogo` / `assets/c2c_logo.png`). Login has no punch-line subtitle. Titles: **maintenance** uses time of day (`Mahlzeit Meister` before noon, `Nabend Meister` after); **ppm** shows `Welcome {name}` when a display name is set, otherwise `Welcome to ProMan`.
+Uses the built-in kit logo (`C2cLogo` / `assets/c2c_logo.png`). Login has no punch-line subtitle. Titles: **maintenance** uses time of day (`Mahlzeit Meister` before noon, `Nabend Meister` after); **ppm** shows `Welcome {name}` when the host passes `initialDisplayName`, otherwise `Welcome to ProMan`.
 
 Passkey sign-in is on the same form when the host passes `onPasskeySuccess`. `initialEmail` fills the email field; if that field is empty the kit asks for an email. When `initialEmail` is a valid email and passkeys are supported, the screen auto-starts **Continue with passkey** once after load so the system prompt opens without a tap. Auto-start failures stay silent (loading only); tapping the button still shows errors. The button is hidden when the device cannot use passkeys.
 
-For **ppm**, an optional name field is shown. Prefill with `initialDisplayName` from host storage; `onSuccess` / `onPasskeySuccess` receive the trimmed name (or `null` if empty) as a third optional argument — persist it the same way as email.
+For **ppm**, pass an optional `initialDisplayName` from host storage (greeting only — no name field on the form).
 
 ```dart
 C2cLoginView(
   app: C2cApp.ppm,
   initialEmail: savedEmail,
-  initialDisplayName: savedDisplayName,
-  onSuccess: handleKitLoginSuccess, // (tokens, email, [displayName])
+  initialDisplayName: savedDisplayName, // optional → "Welcome Ali"
+  onSuccess: handleKitLoginSuccess,
   onPasskeySuccess: handleKitLoginSuccess,
 )
 ```
