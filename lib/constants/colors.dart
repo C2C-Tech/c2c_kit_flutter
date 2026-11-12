@@ -8,6 +8,12 @@ class KitColors {
   static const Color blue = Color(0xFF0078C8);
   static const Color darkBlue = Color(0xFF00548F);
 
+  /// Darkest blue sampled from the C2C logo (outer nodes) – app titles.
+  static const Color logoDarkBlue = Color(0xFF0474DC);
+
+  /// Brightest blue sampled from the C2C logo (circuit highlights) – greetings.
+  static const Color logoBrightBlue = Color(0xFF00C4FC);
+
   static const Color primary = blue;
   static const Color primaryLight = cyan;
   static const Color primaryDark = darkBlue;

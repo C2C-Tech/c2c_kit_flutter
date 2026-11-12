@@ -70,10 +70,10 @@ class C2cBrandHeader extends StatelessWidget {
             title!,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.4,
-              color: KitColors.textPrimary,
+              fontSize: 20,
+              fontWeight: FontWeight.normal,
+              letterSpacing: -0.3,
+              color: KitColors.logoBrightBlue,
             ),
           ),
         ],
@@ -123,9 +123,10 @@ class C2cBrandHeader extends StatelessWidget {
                 Text(
                   app.name,
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: KitColors.textPrimary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.5,
+                    color: KitColors.logoDarkBlue,
                   ),
                 ),
                 if (showPunchLine && app.punchLine(locale).isNotEmpty) ...[
@@ -167,7 +168,7 @@ class C2cBrandHeader extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: KitColors.textPrimary,
+                    color: KitColors.logoDarkBlue,
                   ),
                 ),
                 if (secondary != null) ...[
