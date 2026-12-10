@@ -16,6 +16,11 @@ export 'constants/validations.dart';
 // Auth UI
 export 'src/ui/l10n/kit_l10n.dart';
 export 'src/ui/screens/c2c_login_view.dart';
+export 'src/ui/screens/c2c_maintenance_login_view.dart';
+export 'src/ui/screens/c2c_maintenance_profile_setup_view.dart';
+export 'src/maintenance/maintenance_api.dart';
+export 'src/maintenance/maintenance_role.dart';
+export 'src/maintenance/worker_catalog.dart';
 export 'src/ui/screens/c2c_forgot_password_view.dart';
 export 'src/ui/screens/c2c_sign_up_view.dart';
 export 'src/ui/screens/c2c_two_fa_setup_view.dart';

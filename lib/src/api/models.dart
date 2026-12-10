@@ -29,6 +29,17 @@ class AuthTokens {
   }
 }
 
+/// Optional Stripe Checkout URL from `payment.checkout_url` on auth responses.
+///
+/// Absent when the payment account form was not ready. Never invent a retry —
+/// a later login may return it once.
+String? paymentCheckoutUrlFrom(Map<dynamic, dynamic> json) {
+  final dynamic payment = json['payment'];
+  if (payment is! Map) return null;
+  final String url = payment['checkout_url']?.toString().trim() ?? '';
+  return url.isEmpty ? null : url;
+}
+
 /// Supported two-factor authentication methods.
 enum TwoFaMethod { email, totp }
 
@@ -63,15 +74,25 @@ sealed class LoginResult {
 }
 
 class LoginSuccess extends LoginResult {
-  const LoginSuccess(this.tokens);
+  const LoginSuccess(this.tokens, {this.checkoutUrl});
   final AuthTokens tokens;
+
+  /// Stripe payment-account form URL, when the cloud included one.
+  final String? checkoutUrl;
 }
 
 class LoginRequires2Fa extends LoginResult {
-  const LoginRequires2Fa({required this.tempToken, required this.method});
+  const LoginRequires2Fa({
+    required this.tempToken,
+    required this.method,
+    this.checkoutUrl,
+  });
 
   final String tempToken;
   final TwoFaMethod method;
+
+  /// Stash only — do not open until after `/2fa/verify` succeeds.
+  final String? checkoutUrl;
 }
 
 class LoginFailure extends LoginResult {
@@ -85,8 +106,9 @@ sealed class AuthTokensResult {
 }
 
 class AuthTokensSuccess extends AuthTokensResult {
-  const AuthTokensSuccess(this.tokens);
+  const AuthTokensSuccess(this.tokens, {this.checkoutUrl});
   final AuthTokens tokens;
+  final String? checkoutUrl;
 }
 
 class AuthTokensFailure extends AuthTokensResult {
@@ -148,9 +170,10 @@ sealed class PasskeyAuthResult {
 }
 
 class PasskeyAuthSuccess extends PasskeyAuthResult {
-  const PasskeyAuthSuccess(this.tokens);
+  const PasskeyAuthSuccess(this.tokens, {this.checkoutUrl});
 
   final AuthTokens tokens;
+  final String? checkoutUrl;
 }
 
 class PasskeyAuthCancelled extends PasskeyAuthResult {

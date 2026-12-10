@@ -35,11 +35,21 @@ class C2cLoginView extends StatefulWidget {
 
   final C2cApp app;
   final Locale locale;
-  final Future<void> Function(AuthTokens tokens, String email) onSuccess;
+
+  /// Called after tokens are ready. Persist tokens before opening
+  /// [checkoutUrl] (Stripe payment-account form), if present.
+  final Future<void> Function(
+    AuthTokens tokens,
+    String email, {
+    String? checkoutUrl,
+  }) onSuccess;
 
   /// Called after a passkey sign-in. The button is hidden when this is null.
-  final Future<void> Function(AuthTokens tokens, String email)?
-      onPasskeySuccess;
+  final Future<void> Function(
+    AuthTokens tokens,
+    String email, {
+    String? checkoutUrl,
+  })? onPasskeySuccess;
 
   final VoidCallback? onSignUp;
   final String? initialEmail;
@@ -146,9 +156,10 @@ class _C2cLoginViewState extends State<C2cLoginView> {
       if (!mounted) return;
 
       switch (result) {
-        case LoginSuccess(:final tokens):
-          await widget.onSuccess(tokens, email);
+        case LoginSuccess(:final tokens, :final checkoutUrl):
+          await widget.onSuccess(tokens, email, checkoutUrl: checkoutUrl);
         case LoginRequires2Fa challenge:
+          // Keep challenge.checkoutUrl; do not open Stripe mid-2FA.
           final loginSucess = await C2cLoginTwoFaView.show(
             context,
             app: widget.app,
@@ -158,7 +169,11 @@ class _C2cLoginViewState extends State<C2cLoginView> {
             email: email,
           );
           if (loginSucess != null && mounted) {
-            await widget.onSuccess(loginSucess.tokens, email);
+            await widget.onSuccess(
+              loginSucess.tokens,
+              email,
+              checkoutUrl: loginSucess.checkoutUrl ?? challenge.checkoutUrl,
+            );
           }
 
         case LoginFailure(:final message):
@@ -192,8 +207,12 @@ class _C2cLoginViewState extends State<C2cLoginView> {
           );
       if (!mounted) return;
       switch (result) {
-        case PasskeyAuthSuccess(:final tokens):
-          await widget.onPasskeySuccess?.call(tokens, email);
+        case PasskeyAuthSuccess(:final tokens, :final checkoutUrl):
+          await widget.onPasskeySuccess?.call(
+            tokens,
+            email,
+            checkoutUrl: checkoutUrl,
+          );
         case PasskeyAuthCancelled():
           break;
         case PasskeyAuthFailure(:final message):
@@ -372,9 +391,16 @@ class C2cLoginScreen extends StatelessWidget {
 
   final C2cApp app;
   final Locale locale;
-  final Future<void> Function(AuthTokens authTokens, String email) onSuccess;
-  final Future<void> Function(AuthTokens authTokens, String email)?
-      onPasskeySuccess;
+  final Future<void> Function(
+    AuthTokens authTokens,
+    String email, {
+    String? checkoutUrl,
+  }) onSuccess;
+  final Future<void> Function(
+    AuthTokens authTokens,
+    String email, {
+    String? checkoutUrl,
+  })? onPasskeySuccess;
 
   final VoidCallback? onSignUp;
   final String? initialEmail;

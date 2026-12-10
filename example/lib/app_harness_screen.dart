@@ -46,11 +46,11 @@ class _AppHarnessScreenState extends State<AppHarnessScreen> {
             Navigator.of(loginContext).pop();
             _openSignUp();
           },
-          onSuccess: (tokens, email) async {
+          onSuccess: (tokens, email, {checkoutUrl}) async {
             Navigator.of(loginContext).pop();
             await _onAuth(tokens, email);
           },
-          onPasskeySuccess: (tokens, email) async {
+          onPasskeySuccess: (tokens, email, {checkoutUrl}) async {
             Navigator.of(loginContext).pop();
             await _onAuth(tokens, email);
           },
@@ -70,7 +70,11 @@ class _AppHarnessScreenState extends State<AppHarnessScreen> {
             Navigator.of(signUpContext).pop();
             _openLogin();
           },
-          onSuccess: (AuthTokens tokens, Map<String, dynamic> body) async {
+          onSuccess: (
+            AuthTokens tokens,
+            Map<String, dynamic> body, {
+            String? checkoutUrl,
+          }) async {
             Navigator.of(signUpContext).pop();
             await _onAuth(tokens, body['email'] as String? ?? '');
           },

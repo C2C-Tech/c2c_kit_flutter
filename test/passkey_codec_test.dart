@@ -85,6 +85,9 @@ void main() {
           'access_token': 'app-access',
           'refresh_token': 'app-refresh',
         },
+        'payment': <String, dynamic>{
+          'checkout_url': 'https://checkout.stripe.com/c/pay/cs_test',
+        },
       },
     );
 
@@ -94,6 +97,10 @@ void main() {
     expect(success.tokens.cloudRefreshToken, 'cloud-refresh');
     expect(success.tokens.applicationAccessToken, 'app-access');
     expect(success.tokens.applicationRefreshToken, 'app-refresh');
+    expect(
+      success.checkoutUrl,
+      'https://checkout.stripe.com/c/pay/cs_test',
+    );
   });
 
   test('treats a non-token finish body as failure', () {

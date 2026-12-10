@@ -165,11 +165,19 @@ class C2cKitAuthApi {
       if (method == null || tempToken == null || tempToken.isEmpty) {
         return const LoginFailure(message: 'Invalid 2FA challenge response');
       }
-      return LoginRequires2Fa(tempToken: tempToken, method: method);
+      return LoginRequires2Fa(
+        tempToken: tempToken,
+        method: method,
+        checkoutUrl: paymentCheckoutUrlFrom(data),
+      );
     }
 
     try {
-      return LoginSuccess(AuthTokens.fromJson(Map<String, dynamic>.from(data)));
+      final Map<String, dynamic> json = Map<String, dynamic>.from(data);
+      return LoginSuccess(
+        AuthTokens.fromJson(json),
+        checkoutUrl: paymentCheckoutUrlFrom(json),
+      );
     } catch (_) {
       return const LoginFailure(message: 'Missing tokens in login response');
     }
@@ -199,7 +207,11 @@ class C2cKitAuthApi {
     }
 
     try {
-      return LoginSuccess(AuthTokens.fromJson(Map<String, dynamic>.from(data)));
+      final Map<String, dynamic> json = Map<String, dynamic>.from(data);
+      return LoginSuccess(
+        AuthTokens.fromJson(json),
+        checkoutUrl: paymentCheckoutUrlFrom(json),
+      );
     } catch (_) {
       return const LoginFailure(
         message: 'Missing tokens in 2FA verify response',
@@ -236,8 +248,10 @@ class C2cKitAuthApi {
     }
 
     try {
+      final Map<String, dynamic> json = Map<String, dynamic>.from(data);
       return AuthTokensSuccess(
-        AuthTokens.fromJson(Map<String, dynamic>.from(data)),
+        AuthTokens.fromJson(json),
+        checkoutUrl: paymentCheckoutUrlFrom(json),
       );
     } catch (_) {
       return const AuthTokensFailure(

@@ -10,6 +10,7 @@ import '../widgets/kit_surface_card.dart';
 ///
 /// Flow: `/initializeregistration` → OTP sheet → `/register` (with `code`).
 /// On success, [onSuccess] receives tokens and the form body (without OTP).
+/// Persist tokens before opening optional [checkoutUrl].
 class C2cSignUpView extends StatefulWidget {
   const C2cSignUpView({
     super.key,
@@ -22,8 +23,11 @@ class C2cSignUpView extends StatefulWidget {
 
   final C2cApp app;
   final Locale locale;
-  final Future<void> Function(AuthTokens authTokens, Map<String, dynamic> body)
-  onSuccess;
+  final Future<void> Function(
+    AuthTokens authTokens,
+    Map<String, dynamic> body, {
+    String? checkoutUrl,
+  }) onSuccess;
   final VoidCallback? onLoginTap;
 
   /// When true, pre-fills all form fields for faster local testing.
@@ -226,12 +230,16 @@ class _C2cSignUpViewState extends State<C2cSignUpView> {
                 if (!sheetContext.mounted) return;
 
                 switch (result) {
-                  case AuthTokensSuccess(:final tokens):
+                  case AuthTokensSuccess(:final tokens, :final checkoutUrl):
                     {
                       Navigator.of(sheetContext).pop();
                       final registerBody = getRegisterBody();
                       if (widget.app == C2cApp.authenticator) {
-                        widget.onSuccess(tokens, registerBody);
+                        await widget.onSuccess(
+                          tokens,
+                          registerBody,
+                          checkoutUrl: checkoutUrl,
+                        );
                         return;
                       }
                       // Optional post-registration 2FA step.
@@ -248,7 +256,11 @@ class _C2cSignUpViewState extends State<C2cSignUpView> {
                           currentMethod: null,
                         );
                       } finally {
-                        await widget.onSuccess(tokens, registerBody);
+                        await widget.onSuccess(
+                          tokens,
+                          registerBody,
+                          checkoutUrl: checkoutUrl,
+                        );
                       }
                     }
                   case AuthTokensFailure(:final message):
@@ -554,8 +566,11 @@ class C2cSignUpScreen extends StatelessWidget {
 
   final C2cApp app;
   final Locale locale;
-  final Future<void> Function(AuthTokens authTokens, Map<String, dynamic> body)
-  onSuccess;
+  final Future<void> Function(
+    AuthTokens authTokens,
+    Map<String, dynamic> body, {
+    String? checkoutUrl,
+  }) onSuccess;
   final VoidCallback? onLoginTap;
   final bool isDebugMode;
 

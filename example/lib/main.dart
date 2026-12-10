@@ -1,7 +1,7 @@
 import 'package:c2c_kit_flutter/c2c_kit_flutter.dart';
 import 'package:flutter/material.dart';
 
-import 'app_picker_screen.dart';
+import 'maintenance_home.dart';
 
 void main() {
   runApp(const ExampleApp());
@@ -13,7 +13,7 @@ class ExampleApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'C2C Kit Example',
+      title: 'Handwerker',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -21,7 +21,7 @@ class ExampleApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: KitColors.primary),
         scaffoldBackgroundColor: KitColors.background,
       ),
-      home: const AppPickerScreen(),
+      home: const MaintenanceHome(),
     );
   }
 }

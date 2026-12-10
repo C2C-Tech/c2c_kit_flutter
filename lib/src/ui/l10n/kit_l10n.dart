@@ -110,6 +110,52 @@ class KitL10n {
   }
 
   String get signUp => _t('Sign Up', 'Registrieren');
+
+  /// Maintenance login card title (role picker + credentials).
+  String get maintenanceUseAsTitle =>
+      _t('Use Handwerker App\nas', 'Handwerker App nutzen\nals');
+  String get craftsman => _t('Craftsman', 'Handwerker');
+  String get propertyManager => _t('Property Manager', 'Immobilienverwalter');
+  String get owner => _t('Owner', 'Eigentümer');
+  String get profileSetup => _t('Profile Setup', 'Profil einrichten');
+  String get industry => _t('Industry', 'Branche');
+  String get qualification => _t('Qualification', 'Qualifikation');
+  String get legalForm => _t('Legal form', 'Rechtsform');
+  String get soleTrader => _t('Sole Trader', 'Einzelunternehmen');
+  String get gbr => 'GbR';
+  String get gmbh => 'GmbH';
+  String get ug => 'UG';
+  String get companyName => _t('Company Name', 'Firmenname');
+  String get businessNumber => _t('Business Number', 'Betriebsnummer');
+  String get taxNumber => _t('Tax Number', 'Steuernummer');
+  String get taxIdDocument =>
+      _t('Tax identification number', 'Steueridentifikationsnummer');
+  String get landline => _t('Landline', 'Festnetz');
+  String get mobilePhone => _t('Mobile', 'Mobiltelefon');
+  String get fax => 'FAX';
+  String get serviceZoneUpTo => _t('Service zone up to', 'Auftragszone bis');
+  String get tradeLicense => _t('Trade license', 'Gewerbeschein');
+  String get tradeLicenseRequired => _t(
+    'Please upload your trade license',
+    'Bitte laden Sie Ihren Gewerbeschein hoch',
+  );
+  String get uploadCompanyDocuments => _t(
+    'Upload your company documents here.',
+    'Laden Sie hier Ihre Unternehmensunterlagen hoch.',
+  );
+  String get employeeCount =>
+      _t('Number of employees', 'Anzahl der Mitarbeiter');
+  String get website => _t('Website', 'Website');
+  String get save => _t('Save', 'Speichern');
+  String get phoneNumberRequired =>
+      _t('Phone number is required', 'Telefonnummer ist erforderlich');
+  String get search => _t('Search', 'Suchen');
+  String get signedIn => _t('Signed in', 'Angemeldet');
+  String get logOut => _t('Log out', 'Abmelden');
+  String get technician => _t('Technician', 'Techniker');
+  String get masterCraftsman => _t('Master', 'Meister');
+  String get houseNumberShort => _t('No.', 'Nr.');
+  String get postalCodeShort => _t('ZIP', 'PLZ');
   String get forgotPassword => _t('Forgot Password?', 'Passwort vergessen?');
   String get name => _t('Name', 'Vorname');
   String get surname => _t('Surname', 'Nachname');

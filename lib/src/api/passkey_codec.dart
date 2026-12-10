@@ -92,7 +92,10 @@ PasskeyAuthResult passkeyAuthFromFinishBody(dynamic data) {
     );
   }
   try {
-    return PasskeyAuthSuccess(AuthTokens.fromJson(json));
+    return PasskeyAuthSuccess(
+      AuthTokens.fromJson(json),
+      checkoutUrl: paymentCheckoutUrlFrom(json),
+    );
   } catch (_) {
     return const PasskeyAuthFailure(
       message: 'Missing tokens in passkey login response',
