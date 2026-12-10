@@ -711,7 +711,7 @@ class _C2cMaintenanceProfileSetupScreenState
       builder: (FormFieldState<_PickedPdf> field) {
         return InkWell(
           onTap: () async {
-            final FilePickerResult? result = await FilePicker.platform.pickFiles(
+            final FilePickerResult? result = await FilePicker.pickFiles(
               type: FileType.custom,
               allowedExtensions: <String>['pdf'],
               withData: true,
